@@ -1,0 +1,212 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    install_id: 0d57c2f9-ac19-494b-a578-10e340bf44aa
+    install_time: "1755688150"
+    install_type: k8s_manual
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T11:09:11Z"
+    labels:
+      app.kubernetes.io/instance: datadog
+      app.kubernetes.io/managed-by: datadog-operator
+      app.kubernetes.io/name: datadog-agent-deployment
+      app.kubernetes.io/part-of: default-datadog
+      app.kubernetes.io/version: ""
+      operator.datadoghq.com/managed-by-store: "true"
+    name: datadog-apm-telemetry-kpi
+    namespace: default
+    ownerReferences:
+    - apiVersion: datadoghq.com/v2alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DatadogAgent
+      name: datadog
+      uid: 0d57c2f9-ac19-494b-a578-10e340bf44aa
+    resourceVersion: "28499090"
+    uid: 3b277636-d1df-49f3-9701-c489ac965a2f
+- apiVersion: v1
+  data:
+    id: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T10:55:06Z"
+    name: datadog-cluster-id
+    namespace: default
+    resourceVersion: "28492699"
+    uid: 7c3a7a89-a47b-439f-ab08-01710e61c42d
+- apiVersion: v1
+  data:
+    install_info: |
+      ---
+      install_method:
+        tool: datadog-operator
+        tool_version: helm
+        installer_version: v1.16.0
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T11:09:11Z"
+    labels:
+      app.kubernetes.io/instance: datadog
+      app.kubernetes.io/managed-by: datadog-operator
+      app.kubernetes.io/name: datadog-agent-deployment
+      app.kubernetes.io/part-of: default-datadog
+      app.kubernetes.io/version: ""
+      operator.datadoghq.com/managed-by-store: "true"
+    name: datadog-install-info
+    namespace: default
+    ownerReferences:
+    - apiVersion: datadoghq.com/v2alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DatadogAgent
+      name: datadog
+      uid: 0d57c2f9-ac19-494b-a578-10e340bf44aa
+    resourceVersion: "28499089"
+    uid: 950c0ddb-7ab7-4abd-8a1b-7e1cc545095c
+- apiVersion: v1
+  data:
+    kubernetes_state_core.yaml.default: |
+      ---
+      cluster_check: false
+      init_config:
+      instances:
+        - skip_leader_election: false
+          collectors:
+          - pods
+          - replicationcontrollers
+          - statefulsets
+          - nodes
+          - cronjobs
+          - jobs
+          - replicasets
+          - deployments
+          - configmaps
+          - services
+          - endpoints
+          - daemonsets
+          - horizontalpodautoscalers
+          - poddisruptionbudgets
+          - limitranges
+          - resourcequotas
+          - secrets
+          - namespaces
+          - persistentvolumeclaims
+          - persistentvolumes
+          - ingresses
+          - storageclasses
+          - volumeattachments
+          - apiservices
+          - customresourcedefinitions
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T11:09:11Z"
+    labels:
+      app.kubernetes.io/instance: datadog
+      app.kubernetes.io/managed-by: datadog-operator
+      app.kubernetes.io/name: datadog-agent-deployment
+      app.kubernetes.io/part-of: default-datadog
+      app.kubernetes.io/version: ""
+      operator.datadoghq.com/managed-by-store: "true"
+    name: datadog-kube-state-metrics-core-config
+    namespace: default
+    ownerReferences:
+    - apiVersion: datadoghq.com/v2alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DatadogAgent
+      name: datadog
+      uid: 0d57c2f9-ac19-494b-a578-10e340bf44aa
+    resourceVersion: "28499085"
+    uid: 1498a08c-ae52-46eb-8c65-93d5f0be2d7d
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    annotations:
+      control-plane.alpha.kubernetes.io/leader: '{"holderIdentity":"datadog-cluster-agent-555c9f84dc-fp5cf","leaseDurationSeconds":60,"acquireTime":"2025-08-22T09:44:02Z","renewTime":"2025-09-02T12:11:37Z","leaderTransitions":4,"strategy":"","preferredHolder":""}'
+    creationTimestamp: "2025-08-20T10:55:06Z"
+    name: datadog-leader-election
+    namespace: default
+    resourceVersion: "36345725"
+    uid: 1900d56e-7837-4fe1-928f-1ec9efa1f882
+- apiVersion: v1
+  data:
+    orchestrator.yaml: |
+      ---
+      cluster_check: false
+      ad_identifiers:
+        - _kube_orchestrator
+      init_config:
+
+      instances:
+        - skip_leader_election: false
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T11:09:11Z"
+    labels:
+      app.kubernetes.io/instance: datadog
+      app.kubernetes.io/managed-by: datadog-operator
+      app.kubernetes.io/name: datadog-agent-deployment
+      app.kubernetes.io/part-of: default-datadog
+      app.kubernetes.io/version: ""
+      operator.datadoghq.com/managed-by-store: "true"
+    name: datadog-orchestrator-explorer-config
+    namespace: default
+    ownerReferences:
+    - apiVersion: datadoghq.com/v2alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DatadogAgent
+      name: datadog
+      uid: 0d57c2f9-ac19-494b-a578-10e340bf44aa
+    resourceVersion: "28499088"
+    uid: da0537f7-451d-44c0-8420-111fb59918c7
+- apiVersion: v1
+  data:
+    event.tokenKey: "36345636"
+    event.tokenTimestamp: "2025-09-02T12:07:01Z"
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-20T10:55:08Z"
+    name: datadog-token
+    namespace: default
+    resourceVersion: "36345698"
+    uid: 6cbacc96-0735-4991-acea-9a9f79bfbb80
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBTCCAe2gAwIBAgIIT3F3HH6IDD4wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczAeFw0yNTA2MDIxNjA4MjhaFw0zNTA1MzExNjEzMjhaMBUx
+      EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDdqdKLOivBBcaUJYTkQ2jOLgH379ZJ2g5+Dv3qi77Sl3Cj3CduDKd6aoKH
+      1L7cCEaAz9hWYYSyg29SHJrzji/0zjiNBBsO5FuWXvBn3lcHFzwiambZEapmHM65
+      F5ImWOLRvbErgu3aPfl4+FbWKaADRoIKmT6lEX5t60a/G2ORLZwRg+SXLWijMZ5P
+      Gg6g4F+czhF3GYnzWhC5xkwCRORJq0fL6D2WVj5eglVSxdltewxTCMRrTgGgKlKL
+      dVCSq6ONEHAcXUgMSQs6RNDInGvjwj8JUNfUfPN81GV6oD1F3LzFW1rxu7YAmb0J
+      viWg94TeqYvVp2GJpETvIEqsevvfAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRQdZSQOywXxB1kn4qfmuyI/z1/LjAV
+      BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQALfSG1EXRH
+      lDNreaQMg1hvuEelSlMRyzRtVA2utCYSK55CkVz6/aNNrby55mrSPZRSh7TsAq0l
+      OhIUIVsNG2L9XMhpB5925bgV6oiYyC3gR5jssfrswcE6JjIKOxu8EIu13A1JCvWi
+      VTsI7o8gYPS++v9NXlpNwONBwLdpQSAS+VUKJDtbCtobZLWp+EBFqWRIPex1XtEZ
+      yS2LyQ20OzvcgStezsPpS62HhTW63ouDvBPXqVO1eB/I8VnaHf3LghcTd+CMfuYx
+      vdawLVzK4GFnLZcsBwF31/HVA/8NVUHvjqPyBHUwkcTTTUHxlYVp6J45hkQzttoz
+      fMKPcDGBRYOL
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-06-02T16:13:50Z"
+    name: kube-root-ca.crt
+    namespace: default
+    resourceVersion: "317"
+    uid: f296460f-660b-4cbe-af49-474dd1405276
+kind: List
+metadata:
+  resourceVersion: ""

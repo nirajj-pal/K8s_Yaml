@@ -1,0 +1,83 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    cni-conf.json: |
+      {
+        "name": "cbr0",
+        "cniVersion": "0.3.1",
+        "plugins": [
+          {
+            "type": "flannel",
+            "delegate": {
+              "hairpinMode": true,
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "type": "portmap",
+            "capabilities": {
+              "portMappings": true
+            }
+          }
+        ]
+      }
+    net-conf.json: |
+      {
+        "Network": "10.244.0.0/16",
+        "EnableNFTables": false,
+        "Backend": {
+          "Type": "vxlan"
+        }
+      }
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"cni-conf.json":"{\n  \"name\": \"cbr0\",\n  \"cniVersion\": \"0.3.1\",\n  \"plugins\": [\n    {\n      \"type\": \"flannel\",\n      \"delegate\": {\n        \"hairpinMode\": true,\n        \"isDefaultGateway\": true\n      }\n    },\n    {\n      \"type\": \"portmap\",\n      \"capabilities\": {\n        \"portMappings\": true\n      }\n    }\n  ]\n}\n","net-conf.json":"{\n  \"Network\": \"10.244.0.0/16\",\n  \"EnableNFTables\": false,\n  \"Backend\": {\n    \"Type\": \"vxlan\"\n  }\n}\n"},"kind":"ConfigMap","metadata":{"annotations":{},"labels":{"app":"flannel","k8s-app":"flannel","tier":"node"},"name":"kube-flannel-cfg","namespace":"kube-flannel"}}
+    creationTimestamp: "2025-06-02T16:14:50Z"
+    labels:
+      app: flannel
+      k8s-app: flannel
+      tier: node
+    name: kube-flannel-cfg
+    namespace: kube-flannel
+    resourceVersion: "461"
+    uid: 647ce091-32c3-4b38-86c4-6b4c7a667d85
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBTCCAe2gAwIBAgIIT3F3HH6IDD4wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczAeFw0yNTA2MDIxNjA4MjhaFw0zNTA1MzExNjEzMjhaMBUx
+      EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDdqdKLOivBBcaUJYTkQ2jOLgH379ZJ2g5+Dv3qi77Sl3Cj3CduDKd6aoKH
+      1L7cCEaAz9hWYYSyg29SHJrzji/0zjiNBBsO5FuWXvBn3lcHFzwiambZEapmHM65
+      F5ImWOLRvbErgu3aPfl4+FbWKaADRoIKmT6lEX5t60a/G2ORLZwRg+SXLWijMZ5P
+      Gg6g4F+czhF3GYnzWhC5xkwCRORJq0fL6D2WVj5eglVSxdltewxTCMRrTgGgKlKL
+      dVCSq6ONEHAcXUgMSQs6RNDInGvjwj8JUNfUfPN81GV6oD1F3LzFW1rxu7YAmb0J
+      viWg94TeqYvVp2GJpETvIEqsevvfAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRQdZSQOywXxB1kn4qfmuyI/z1/LjAV
+      BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQALfSG1EXRH
+      lDNreaQMg1hvuEelSlMRyzRtVA2utCYSK55CkVz6/aNNrby55mrSPZRSh7TsAq0l
+      OhIUIVsNG2L9XMhpB5925bgV6oiYyC3gR5jssfrswcE6JjIKOxu8EIu13A1JCvWi
+      VTsI7o8gYPS++v9NXlpNwONBwLdpQSAS+VUKJDtbCtobZLWp+EBFqWRIPex1XtEZ
+      yS2LyQ20OzvcgStezsPpS62HhTW63ouDvBPXqVO1eB/I8VnaHf3LghcTd+CMfuYx
+      vdawLVzK4GFnLZcsBwF31/HVA/8NVUHvjqPyBHUwkcTTTUHxlYVp6J45hkQzttoz
+      fMKPcDGBRYOL
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-06-02T16:14:50Z"
+    name: kube-root-ca.crt
+    namespace: kube-flannel
+    resourceVersion: "457"
+    uid: 165eb238-7fb9-453c-b312-1e749bf79db8
+kind: List
+metadata:
+  resourceVersion: ""

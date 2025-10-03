@@ -1,0 +1,41 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"redis","namespace":"redis"},"spec":{"ports":[{"port":6379,"protocol":"TCP","targetPort":6379}],"selector":{"app":"redis"},"type":"LoadBalancer"}}
+      metallb.io/ip-allocated-from-pool: first-pool
+    creationTimestamp: "2025-06-11T11:33:46Z"
+    name: redis
+    namespace: redis
+    resourceVersion: "1880978"
+    uid: bcff3847-99cc-4676-9644-9883da040eab
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.98.148.73
+    clusterIPs:
+    - 10.98.148.73
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 30422
+      port: 6379
+      protocol: TCP
+      targetPort: 6379
+    selector:
+      app: redis
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 10.48.222.17
+        ipMode: VIP
+kind: List
+metadata:
+  resourceVersion: ""

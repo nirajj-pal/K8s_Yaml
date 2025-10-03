@@ -1,0 +1,839 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2025-06-25T08:50:38Z"
+    generation: 4
+    labels:
+      app: english-ai
+      pod-template-hash: 56ddc6dbdc
+    name: english-ai-deployment-56ddc6dbdc
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6163791"
+    uid: 23005a0b-ce9a-4382-8fd7-531d27217566
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 56ddc6dbdc
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 56ddc6dbdc
+      spec:
+        containers:
+        - image: raider
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "3"
+      deployment.kubernetes.io/max-replicas: "4"
+      deployment.kubernetes.io/revision: "8"
+    creationTimestamp: "2025-07-07T07:00:17Z"
+    generation: 2
+    labels:
+      app: english-ai
+      pod-template-hash: 5846598b78
+    name: english-ai-deployment-5846598b78
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "13410807"
+    uid: b25a3442-8213-4354-8345-f5cc9445d1ee
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 5846598b78
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:05:03+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 5846598b78
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng:1.0
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "3"
+      deployment.kubernetes.io/max-replicas: "4"
+      deployment.kubernetes.io/revision: "5"
+    creationTimestamp: "2025-06-25T11:32:33Z"
+    generation: 3
+    labels:
+      app: english-ai
+      pod-template-hash: 599ccbfd8c
+    name: english-ai-deployment-599ccbfd8c
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6193854"
+    uid: 8dbb4e8f-56b3-4b14-97ab-e30572e5404b
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 599ccbfd8c
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:00:56+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 599ccbfd8c
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng_new:1.1
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 3
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "7"
+    creationTimestamp: "2025-06-25T11:58:59Z"
+    generation: 7
+    labels:
+      app: english-ai
+      pod-template-hash: 5bd5cc6475
+    name: english-ai-deployment-5bd5cc6475
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "13414818"
+    uid: 866939a4-4edc-40d8-b3ab-ebf8e7f37dc2
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 5bd5cc6475
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:05:03+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 5bd5cc6475
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng_new:1.2
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 7
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "10"
+    creationTimestamp: "2025-08-20T08:50:44Z"
+    generation: 1
+    labels:
+      app: english-ai
+      pod-template-hash: 5c4c5f6556
+    name: english-ai-deployment-5c4c5f6556
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "28437592"
+    uid: b3b7e32b-44e8-42f1-b310-3484d2858194
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 5c4c5f6556
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:44+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 5c4c5f6556
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng:1.0
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "4"
+              memory: 8Gi
+            requests:
+              cpu: "2"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 1
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "6"
+    creationTimestamp: "2025-06-25T11:34:22Z"
+    generation: 5
+    labels:
+      app: english-ai
+      pod-template-hash: 657cb5d7b8
+    name: english-ai-deployment-657cb5d7b8
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6197241"
+    uid: 8faf0bfa-80d2-4cb6-96bb-b92c208e5688
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 657cb5d7b8
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:05:03+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 657cb5d7b8
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng_new:1.1
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 5
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "3"
+      deployment.kubernetes.io/max-replicas: "4"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2025-06-25T11:24:41Z"
+    generation: 6
+    labels:
+      app: english-ai
+      pod-template-hash: 78778fcbbf
+    name: english-ai-deployment-78778fcbbf
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6192011"
+    uid: d8ce5b70-0699-4a2d-bf1c-a710c6fbe7be
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 78778fcbbf
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 78778fcbbf
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng_new:v1
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 6
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "9"
+    creationTimestamp: "2025-07-17T11:25:45Z"
+    generation: 8
+    labels:
+      app: english-ai
+      pod-template-hash: 7cdcddc4c6
+    name: english-ai-deployment-7cdcddc4c6
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "17126278"
+    uid: f2d7d78c-dc62-46fe-bba5-0929ad40f202
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 7cdcddc4c6
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:05:03+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 7cdcddc4c6
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng:1.0
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "4"
+              memory: 8Gi
+            requests:
+              cpu: "2"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 8
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2025-06-25T08:53:37Z"
+    generation: 2
+    labels:
+      app: english-ai
+      pod-template-hash: 7f779c87dd
+    name: english-ai-deployment-7f779c87dd
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6163795"
+    uid: ce982d3f-417f-43d3-a8cf-6bc7b0e2b8d5
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 7f779c87dd
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 7f779c87dd
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng:1.0
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "3"
+      deployment.kubernetes.io/max-replicas: "4"
+      deployment.kubernetes.io/revision: "4"
+    creationTimestamp: "2025-06-25T11:30:16Z"
+    generation: 2
+    labels:
+      app: english-ai
+      pod-template-hash: 86c8b5d678
+    name: english-ai-deployment-86c8b5d678
+    namespace: english-ai
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: english-ai-deployment
+      uid: 58ce188f-c45b-4af8-a60c-9f34f312a143
+    resourceVersion: "6192718"
+    uid: b6954893-c2e3-4265-8f60-18a506150927
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: english-ai
+        pod-template-hash: 86c8b5d678
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-06-25T17:00:56+05:30"
+        creationTimestamp: null
+        labels:
+          app: english-ai
+          pod-template-hash: 86c8b5d678
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/ai_eng_new:v1
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 15
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: english
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 160
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "5"
+              memory: 10Gi
+            requests:
+              cpu: "4"
+              memory: 8Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

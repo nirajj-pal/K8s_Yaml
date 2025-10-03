@@ -1,0 +1,677 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    clients.yaml: |
+      version: v1
+      systemd-services:
+        - nvsm.service
+        - nvsm-mqtt.service
+        - nvsm-core.service
+        - nvsm-api-gateway.service
+        - nvsm-notifier.service
+        - nv_peer_mem.service
+        - nvidia-dcgm.service
+        - dcgm.service
+        - dcgm-exporter.service
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-18T08:59:17Z"
+    name: default-gpu-clients
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: nvidia.com/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ClusterPolicy
+      name: cluster-policy
+      uid: 250d4a28-2927-43af-9188-94c57c7463d7
+    resourceVersion: "27246900"
+    uid: 6c8beeec-8798-4796-8496-600049696736
+- apiVersion: v1
+  data:
+    config.yaml: |
+      version: v1
+      mig-configs:
+        all-disabled:
+          - devices: all
+            mig-enabled: false
+
+        all-enabled:
+          - devices: all
+            mig-enabled: true
+            mig-devices: {}
+
+        # A100-40GB, A800-40GB
+        all-1g.5gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.5gb": 7
+
+        all-1g.5gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.5gb+me": 1
+
+        all-2g.10gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.10gb": 3
+
+        all-3g.20gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.20gb": 2
+
+        all-4g.20gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.20gb": 1
+
+        all-7g.40gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.40gb": 1
+
+        # H100-80GB, H800-80GB, A100-80GB, A800-80GB, A100-40GB, A800-40GB
+        all-1g.10gb:
+          # H100-80GB, H800-80GB, A100-80GB, A800-80GB
+          - device-filter: ["0x233010DE", "0x233110DE", "0x232210DE", "0x20B210DE", "0x20B510DE", "0x20F310DE", "0x20F510DE", "0x232410DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.10gb": 7
+
+          # A100-40GB, A800-40GB
+          - device-filter: ["0x20B010DE", "0x20B110DE", "0x20F110DE", "0x20F610DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.10gb": 4
+
+        # H100-80GB, H800-80GB, A100-80GB, A800-80GB
+        all-1g.10gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.10gb+me": 1
+
+        # H100-80GB, H800-80GB, A100-80GB, A800-80GB
+        all-1g.20gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.20gb": 4
+
+        # B200
+        all-1g.23gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.23gb": 7
+
+        # B200
+        all-1g.23gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.23gb+me": 1
+
+        # GB200 HGX
+        all-1g.24gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.24gb+me": 1
+
+        all-2g.20gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.20gb": 3
+
+        all-3g.40gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.40gb": 2
+
+        all-4g.40gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.40gb": 1
+
+        all-7g.80gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.80gb": 1
+
+        # A30-24GB
+        all-1g.6gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.6gb": 4
+
+        all-1g.6gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.6gb+me": 1
+
+        all-2g.12gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.12gb": 2
+
+        all-2g.12gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.12gb+me": 1
+
+        all-4g.24gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.24gb": 1
+
+        # H100 NVL, H800 NVL, GH200
+        all-1g.12gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.12gb": 7
+
+        all-1g.12gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.12gb+me": 1
+
+        all-1g.24gb:
+          # GB200 HGX
+          - device-filter: ["0x294110DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.24gb": 7
+
+          # H100 NVL 94GB
+          - device-filter: ["0x232110DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.24gb": 4
+
+        all-1g.45gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.45gb": 4
+
+        all-1g.47gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.47gb": 4
+
+        all-2g.24gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.24gb": 3
+
+        all-2g.45gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.45gb": 3
+
+        all-2g.47gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.47gb": 3
+
+        # H100 NVL, H800 NVL
+        all-3g.47gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.47gb": 2
+
+        all-4g.47gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.47gb": 1
+
+        all-7g.94gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.94gb": 1
+
+        # H100-96GB, PG506-96GB, GH200
+        all-3g.48gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.48gb": 2
+
+        all-3g.90gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.90gb": 2
+
+        all-3g.95gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.95gb": 2
+
+        all-4g.48gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.48gb": 1
+
+        all-4g.90gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.90gb": 1
+
+        all-4g.95gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.95gb": 1
+
+        all-7g.96gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.96gb": 1
+
+        all-7g.180gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.180gb": 1
+
+        all-7g.189gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.189gb": 1
+
+        # GB200 HGX, B200, GH200 144G HBM3e, H200-141GB, H200 NVL, H100-96GB, GH200, H100 NVL, H800 NVL, H100-80GB, H800-80GB, A800-40GB, A800-80GB, A100-40GB, A100-80GB, A30-24GB, PG506-96GB
+        all-balanced:
+          # GB200 HGX
+          - device-filter: ["0x294110DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.24gb": 2
+              "2g.47gb": 1
+              "3g.95gb": 1
+
+          # B200
+          - device-filter: ["0x290110DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.23gb": 2
+              "2g.45gb": 1
+              "3g.90gb": 1
+
+          # GH200 144G HBM3e
+          - device-filter: ["0x234810DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.18gb": 2
+              "2g.36gb": 1
+              "3g.72gb": 1
+
+          # H200 141GB, H200 NVL
+          - device-filter: ["0x233510DE", "0x233B10DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.18gb": 2
+              "2g.35gb": 1
+              "3g.71gb": 1
+
+          # H100 NVL, H800 NVL
+          - device-filter: ["0x232110DE", "0x233A10DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.12gb": 2
+              "2g.24gb": 1
+              "3g.47gb": 1
+
+          # H100-80GB, H800-80GB, A100-80GB, A800-80GB
+          - device-filter: ["0x233010DE", "0x233110DE", "0x232210DE", "0x20B210DE", "0x20B510DE", "0x20F310DE", "0x20F510DE", "0x232410DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.10gb": 2
+              "2g.20gb": 1
+              "3g.40gb": 1
+
+          # A100-40GB, A800-40GB
+          - device-filter: ["0x20B010DE", "0x20B110DE", "0x20F110DE", "0x20F610DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.5gb": 2
+              "2g.10gb": 1
+              "3g.20gb": 1
+
+          # A30-24GB
+          - device-filter: "0x20B710DE"
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.6gb": 2
+              "2g.12gb": 1
+
+          # H100-96GB, PG506-96GB, GH200, H20
+          - device-filter: ["0x234210DE", "0x233D10DE", "0x20B610DE", "0x232910DE"]
+            devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.12gb": 2
+              "2g.24gb": 1
+              "3g.48gb": 1
+
+        # H200-141GB, GH200 144G HBM3e
+        all-1g.18gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.18gb": 7
+
+        all-1g.18gb.me:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.18gb+me": 1
+
+        # H200-141GB
+        all-1g.35gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.35gb": 4
+
+        all-2g.35gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.35gb": 3
+
+        all-3g.71gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.71gb": 2
+
+        all-4g.71gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.71gb": 1
+
+        all-7g.141gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.141gb": 1
+
+        # GH200 144G HBM3e
+        all-1g.36gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "1g.36gb": 4
+
+        all-2g.36gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "2g.36gb": 3
+
+        all-3g.72gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "3g.72gb": 2
+
+        all-4g.72gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "4g.72gb": 1
+
+        all-7g.144gb:
+          - devices: all
+            mig-enabled: true
+            mig-devices:
+              "7g.144gb": 1
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-18T08:59:17Z"
+    name: default-mig-parted-config
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: nvidia.com/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ClusterPolicy
+      name: cluster-policy
+      uid: 250d4a28-2927-43af-9188-94c57c7463d7
+    resourceVersion: "27246899"
+    uid: c304373d-4d43-4ce2-a852-d1fa53751a38
+- apiVersion: v1
+  data:
+    nfd-master.conf: |-
+      extraLabelNs:
+      - nvidia.com
+  kind: ConfigMap
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-18T08:58:57Z"
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: node-feature-discovery
+      app.kubernetes.io/version: v0.17.3
+      helm.sh/chart: node-feature-discovery-0.17.3
+    name: gpu-operator-1755507535-node-feature-discovery-master-conf
+    namespace: gpu-operator
+    resourceVersion: "27246202"
+    uid: 01b4a337-4b42-4f7f-880d-6ddb91681de6
+- apiVersion: v1
+  data:
+    nfd-worker.conf: |-
+      sources:
+        pci:
+          deviceClassWhitelist:
+          - "02"
+          - "0200"
+          - "0207"
+          - "0300"
+          - "0302"
+          deviceLabelFields:
+          - vendor
+  kind: ConfigMap
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-18T08:58:57Z"
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: node-feature-discovery
+      app.kubernetes.io/version: v0.17.3
+      helm.sh/chart: node-feature-discovery-0.17.3
+    name: gpu-operator-1755507535-node-feature-discovery-worker-conf
+    namespace: gpu-operator
+    resourceVersion: "27246203"
+    uid: 3f5cc8fa-78c8-47d5-bbe3-d1c6b47e1428
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBTCCAe2gAwIBAgIIT3F3HH6IDD4wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczAeFw0yNTA2MDIxNjA4MjhaFw0zNTA1MzExNjEzMjhaMBUx
+      EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDdqdKLOivBBcaUJYTkQ2jOLgH379ZJ2g5+Dv3qi77Sl3Cj3CduDKd6aoKH
+      1L7cCEaAz9hWYYSyg29SHJrzji/0zjiNBBsO5FuWXvBn3lcHFzwiambZEapmHM65
+      F5ImWOLRvbErgu3aPfl4+FbWKaADRoIKmT6lEX5t60a/G2ORLZwRg+SXLWijMZ5P
+      Gg6g4F+czhF3GYnzWhC5xkwCRORJq0fL6D2WVj5eglVSxdltewxTCMRrTgGgKlKL
+      dVCSq6ONEHAcXUgMSQs6RNDInGvjwj8JUNfUfPN81GV6oD1F3LzFW1rxu7YAmb0J
+      viWg94TeqYvVp2GJpETvIEqsevvfAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRQdZSQOywXxB1kn4qfmuyI/z1/LjAV
+      BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQALfSG1EXRH
+      lDNreaQMg1hvuEelSlMRyzRtVA2utCYSK55CkVz6/aNNrby55mrSPZRSh7TsAq0l
+      OhIUIVsNG2L9XMhpB5925bgV6oiYyC3gR5jssfrswcE6JjIKOxu8EIu13A1JCvWi
+      VTsI7o8gYPS++v9NXlpNwONBwLdpQSAS+VUKJDtbCtobZLWp+EBFqWRIPex1XtEZ
+      yS2LyQ20OzvcgStezsPpS62HhTW63ouDvBPXqVO1eB/I8VnaHf3LghcTd+CMfuYx
+      vdawLVzK4GFnLZcsBwF31/HVA/8NVUHvjqPyBHUwkcTTTUHxlYVp6J45hkQzttoz
+      fMKPcDGBRYOL
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-08-02T09:32:28Z"
+    name: kube-root-ca.crt
+    namespace: gpu-operator
+    resourceVersion: "18679457"
+    uid: 7c183aa1-6593-4ca4-8939-42f70b3ffdaf
+- apiVersion: v1
+  data:
+    entrypoint.sh: |-
+      #!/bin/bash
+
+      until [[ -f /run/nvidia/validations/driver-ready ]]
+      do
+        echo "waiting for the driver validations to be ready..."
+        sleep 5
+      done
+
+      set -o allexport
+      cat /run/nvidia/validations/driver-ready
+      . /run/nvidia/validations/driver-ready
+
+      #
+      # The below delay is a workaround for an issue affecting some versions
+      # of containerd starting with 1.6.9. Staring with containerd 1.6.9 we
+      # started seeing the toolkit container enter a crashloop whereby it
+      # would recieve a SIGTERM shortly after restarting containerd.
+      #
+      # Refer to the commit message where this workaround was implemented
+      # for additional details:
+      #   https://github.com/NVIDIA/gpu-operator/commit/963b8dc87ed54632a7345c1fcfe842f4b7449565
+      #
+      sleep 5
+
+      exec nvidia-toolkit
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-18T08:59:16Z"
+    labels:
+      app: nvidia-container-toolkit-daemonset
+    name: nvidia-container-toolkit-entrypoint
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: nvidia.com/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ClusterPolicy
+      name: cluster-policy
+      uid: 250d4a28-2927-43af-9188-94c57c7463d7
+    resourceVersion: "27246828"
+    uid: a8ab97d4-b663-444b-b131-7c341bafe04c
+- apiVersion: v1
+  data:
+    entrypoint.sh: |-
+      #!/bin/bash
+
+      until [[ -f /run/nvidia/validations/driver-ready ]]
+      do
+        echo "waiting for the driver validations to be ready..."
+        sleep 5
+      done
+
+      set -o allexport
+      cat /run/nvidia/validations/driver-ready
+      . /run/nvidia/validations/driver-ready
+
+      echo "Starting nvidia-device-plugin"
+      exec nvidia-device-plugin
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-18T08:59:16Z"
+    labels:
+      app: nvidia-device-plugin-daemonset
+    name: nvidia-device-plugin-entrypoint
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: nvidia.com/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ClusterPolicy
+      name: cluster-policy
+      uid: 250d4a28-2927-43af-9188-94c57c7463d7
+    resourceVersion: "27246839"
+    uid: 9ae0a02f-a4ca-4ece-9e56-a4f6944e6995
+- apiVersion: v1
+  data:
+    entrypoint.sh: "#!/bin/bash\n\nuntil [[ -f /run/nvidia/validations/driver-ready
+      ]]\ndo\n  echo \"waiting for the driver validations to be ready...\"\n  sleep
+      5\ndone\n\nset -o allexport\ncat /run/nvidia/validations/driver-ready\n. /run/nvidia/validations/driver-ready\n
+      \ \n# manually export additional envs required by mig-manager\nexport WITH_SHUTDOWN_HOST_GPU_CLIENTS=$IS_HOST_DRIVER\necho
+      \"WITH_SHUTDOWN_HOST_GPU_CLIENTS=$WITH_SHUTDOWN_HOST_GPU_CLIENTS\"\n\necho \"Starting
+      nvidia-mig-manager\"\nexec nvidia-mig-manager"
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-18T08:59:17Z"
+    labels:
+      app: nvidia-mig-manager
+    name: nvidia-mig-manager-entrypoint
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: nvidia.com/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ClusterPolicy
+      name: cluster-policy
+      uid: 250d4a28-2927-43af-9188-94c57c7463d7
+    resourceVersion: "27246901"
+    uid: 8ee1f256-4702-4e07-960f-368434f2c3fa
+kind: List
+metadata:
+  resourceVersion: ""

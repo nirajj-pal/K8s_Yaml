@@ -1,0 +1,1410 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: redis
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:51:02Z"
+    generateName: redis-749b6d8bc4-
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4-2fvnv
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: redis-749b6d8bc4
+      uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+    resourceVersion: "28439268"
+    uid: 17f0cb7a-3f1c-43e1-8beb-64210418d73c
+  spec:
+    containers:
+    - command:
+      - redis-server
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: redis-secret
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: redis:latest
+      imagePullPolicy: IfNotPresent
+      name: redis
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rj2l2
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_redis.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: redis-749b6d8bc4
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"redis","image":"redis:latest"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: redis
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rj2l2
+        readOnly: true
+    nodeName: worker13
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-rj2l2
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:04Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:04Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:12Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:12Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:02Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://df1150b9c8a642f4eb06b65ddbebb3b0b4e978b656bf24121846cfd6c1f21c34
+      image: docker.io/library/redis:latest
+      imageID: docker.io/library/redis@sha256:cc2dfb8f5151da2684b4a09bd04b567f92d07591d91980eb3eca21df07e12760
+      lastState: {}
+      name: redis
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:51:11Z"
+    hostIP: 10.48.222.28
+    hostIPs:
+    - ip: 10.48.222.28
+    initContainerStatuses:
+    - containerID: containerd://fc6d3dc35173c65bd5f90e77c189ebc7db624bd2d2fadc7952f6c7df6df5175e
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://fc6d3dc35173c65bd5f90e77c189ebc7db624bd2d2fadc7952f6c7df6df5175e
+          exitCode: 0
+          finishedAt: "2025-08-20T08:51:04Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:51:03Z"
+    phase: Running
+    podIP: 10.244.20.124
+    podIPs:
+    - ip: 10.244.20.124
+    qosClass: Burstable
+    startTime: "2025-08-20T08:51:02Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: redis
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:50:49Z"
+    generateName: redis-749b6d8bc4-
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4-hqzhf
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: redis-749b6d8bc4
+      uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+    resourceVersion: "42036836"
+    uid: 2de31a39-a912-43d8-8a67-52aa11d663e0
+  spec:
+    containers:
+    - command:
+      - redis-server
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: redis-secret
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: redis:latest
+      imagePullPolicy: IfNotPresent
+      name: redis
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mncts
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_redis.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: redis-749b6d8bc4
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"redis","image":"redis:latest"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: redis
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-mncts
+        readOnly: true
+    nodeName: esds-7144-testing-server
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-mncts
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:50Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:51Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:02Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:02Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:49Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://cf6bc67945aa24700da0e131693abf93191a8b0b03b8451a8818637f7d98645e
+      image: docker.io/library/redis:latest
+      imageID: docker.io/library/redis@sha256:cc2dfb8f5151da2684b4a09bd04b567f92d07591d91980eb3eca21df07e12760
+      lastState: {}
+      name: redis
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:51:02Z"
+    hostIP: 10.48.222.16
+    hostIPs:
+    - ip: 10.48.222.16
+    initContainerStatuses:
+    - containerID: containerd://9bed2a52a5d273a778ea076f3376832c8f38355e48be8945e5a64990b22a770d
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://9bed2a52a5d273a778ea076f3376832c8f38355e48be8945e5a64990b22a770d
+          exitCode: 0
+          finishedAt: "2025-08-20T08:50:51Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:50:50Z"
+    phase: Running
+    podIP: 10.244.10.124
+    podIPs:
+    - ip: 10.244.10.124
+    qosClass: Burstable
+    startTime: "2025-08-20T08:50:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: redis
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:50:50Z"
+    generateName: redis-749b6d8bc4-
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4-kb5tb
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: redis-749b6d8bc4
+      uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+    resourceVersion: "28438966"
+    uid: d7bbbeb6-d5e6-4701-9014-62e329b4d5aa
+  spec:
+    containers:
+    - command:
+      - redis-server
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: redis-secret
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: redis:latest
+      imagePullPolicy: IfNotPresent
+      name: redis
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-24bkg
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_redis.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: redis-749b6d8bc4
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"redis","image":"redis:latest"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: redis
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-24bkg
+        readOnly: true
+    nodeName: worker8
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-24bkg
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:51Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:51Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:59Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:59Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:50Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://6e9737f273d6ad808c4d416867a9a56b09e2221cd571596e8d502dd5bd67b346
+      image: docker.io/library/redis:latest
+      imageID: docker.io/library/redis@sha256:cc2dfb8f5151da2684b4a09bd04b567f92d07591d91980eb3eca21df07e12760
+      lastState: {}
+      name: redis
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:50:58Z"
+    hostIP: 10.48.222.20
+    hostIPs:
+    - ip: 10.48.222.20
+    initContainerStatuses:
+    - containerID: containerd://d5ff17dc3836824f69435f0997d7d12d1e97eb2ba9ba76e59c89c3b14dd0b410
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://d5ff17dc3836824f69435f0997d7d12d1e97eb2ba9ba76e59c89c3b14dd0b410
+          exitCode: 0
+          finishedAt: "2025-08-20T08:50:51Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:50:50Z"
+    phase: Running
+    podIP: 10.244.14.97
+    podIPs:
+    - ip: 10.244.14.97
+    qosClass: Burstable
+    startTime: "2025-08-20T08:50:50Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: redis
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:51:00Z"
+    generateName: redis-749b6d8bc4-
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4-qgv7b
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: redis-749b6d8bc4
+      uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+    resourceVersion: "41543121"
+    uid: 03ff58b9-334a-4fd7-b0fa-c1ed3e5f40ed
+  spec:
+    containers:
+    - command:
+      - redis-server
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: redis-secret
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: redis:latest
+      imagePullPolicy: IfNotPresent
+      name: redis
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dgh62
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_redis.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: redis-749b6d8bc4
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"redis","image":"redis:latest"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: redis
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dgh62
+        readOnly: true
+    nodeName: worker14
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-dgh62
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:02Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:03Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:11Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:11Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:00Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://c9cc31f7edd3f269516538f6559ec58786daba86c37bfe809165a2f19dde88b5
+      image: docker.io/library/redis:latest
+      imageID: docker.io/library/redis@sha256:cc2dfb8f5151da2684b4a09bd04b567f92d07591d91980eb3eca21df07e12760
+      lastState: {}
+      name: redis
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:51:10Z"
+    hostIP: 10.48.222.29
+    hostIPs:
+    - ip: 10.48.222.29
+    initContainerStatuses:
+    - containerID: containerd://26446b1d97056050b31e13ccfee27e506406c670f49fe75176286d6de235eac4
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://26446b1d97056050b31e13ccfee27e506406c670f49fe75176286d6de235eac4
+          exitCode: 0
+          finishedAt: "2025-08-20T08:51:02Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:51:01Z"
+    phase: Running
+    podIP: 10.244.21.123
+    podIPs:
+    - ip: 10.244.21.123
+    qosClass: Burstable
+    startTime: "2025-08-20T08:51:00Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: redis
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:50:50Z"
+    generateName: redis-749b6d8bc4-
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4-rcmwl
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: redis-749b6d8bc4
+      uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+    resourceVersion: "28445331"
+    uid: 8b97badd-dac0-4e80-a204-ffae6819be2b
+  spec:
+    containers:
+    - command:
+      - redis-server
+      - --requirepass
+      - $(REDIS_PASSWORD)
+      env:
+      - name: REDIS_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            key: REDIS_PASSWORD
+            name: redis-secret
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: redis:latest
+      imagePullPolicy: IfNotPresent
+      name: redis
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cmfhw
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_redis.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_redis.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: redis-749b6d8bc4
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"redis","image":"redis:latest"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: redis
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cmfhw
+        readOnly: true
+    nodeName: worker11
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-cmfhw
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T09:01:07Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T09:01:08Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T09:01:16Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T09:01:16Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:50Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://6b2766de3c3b1d9e54360272bf163771f19733f03efbec2bb87f66baa8392b5c
+      image: docker.io/library/redis:latest
+      imageID: docker.io/library/redis@sha256:cc2dfb8f5151da2684b4a09bd04b567f92d07591d91980eb3eca21df07e12760
+      lastState: {}
+      name: redis
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T09:01:15Z"
+    hostIP: 10.48.222.23
+    hostIPs:
+    - ip: 10.48.222.23
+    initContainerStatuses:
+    - containerID: containerd://7e14f18a1aa9397c78b4fff223a2519922f15b107569d190927565f17e658a53
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://7e14f18a1aa9397c78b4fff223a2519922f15b107569d190927565f17e658a53
+          exitCode: 0
+          finishedAt: "2025-08-20T09:01:07Z"
+          reason: Completed
+          startedAt: "2025-08-20T09:01:06Z"
+    phase: Running
+    podIP: 10.244.11.101
+    podIPs:
+    - ip: 10.244.11.101
+    qosClass: Burstable
+    startTime: "2025-08-20T08:50:50Z"
+kind: List
+metadata:
+  resourceVersion: ""

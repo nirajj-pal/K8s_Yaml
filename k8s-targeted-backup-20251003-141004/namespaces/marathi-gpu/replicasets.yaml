@@ -1,0 +1,941 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "106"
+    creationTimestamp: "2025-09-17T07:20:11Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 567f7b546c
+    name: marathi-api-567f7b546c
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44833902"
+    uid: 60f37ac4-1094-4577-8bce-16b91f0616ed
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 567f7b546c
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 567f7b546c
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "16"
+          - name: MKL_NUM_THREADS
+            value: "16"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest13
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "103"
+    creationTimestamp: "2025-09-17T06:54:43Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 57779b8db
+    name: marathi-api-57779b8db
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44818207"
+    uid: f4182681-5155-4efc-837f-fc64c2a47677
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 57779b8db
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 57779b8db
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest12
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "102"
+    creationTimestamp: "2025-09-17T06:51:19Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 5954fcd457
+    name: marathi-api-5954fcd457
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44816706"
+    uid: 03db4590-3127-4d1c-9a5a-d0839fd016f8
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 5954fcd457
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 5954fcd457
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest11
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "101"
+    creationTimestamp: "2025-09-17T06:39:14Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 5d7b54465b
+    name: marathi-api-5d7b54465b
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44815203"
+    uid: 0ef2422f-acc9-4bc6-96ee-7f7ce3066c83
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 5d7b54465b
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 5d7b54465b
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest10
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "109"
+    creationTimestamp: "2025-09-17T08:05:51Z"
+    generation: 3
+    labels:
+      app: marathi-api
+      pod-template-hash: 65776c785d
+    name: marathi-api-65776c785d
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44845385"
+    uid: 916bbf8e-05d8-4bcc-99bb-138a624a7874
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 65776c785d
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 65776c785d
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 16 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "16"
+          - name: MKL_NUM_THREADS
+            value: "16"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest15
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "104"
+    creationTimestamp: "2025-09-17T06:58:29Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 669f5fb94c
+    name: marathi-api-669f5fb94c
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44822749"
+    uid: 093143aa-a53d-49ca-89d9-4917cb530188
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 669f5fb94c
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 669f5fb94c
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest13
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "108"
+    creationTimestamp: "2025-09-17T07:53:32Z"
+    generation: 6
+    labels:
+      app: marathi-api
+      pod-template-hash: 66c847bcf
+    name: marathi-api-66c847bcf
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44845330"
+    uid: 53c74087-c806-43e5-8f85-fa33e0ba2011
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 66c847bcf
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 66c847bcf
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 16 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "16"
+          - name: MKL_NUM_THREADS
+            value: "16"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest14
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 6
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "99"
+    creationTimestamp: "2025-09-16T12:15:14Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 6b89dd459f
+    name: marathi-api-6b89dd459f
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44379642"
+    uid: d3c610b9-a7b7-4024-b6e1-ee451f3d8e67
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 6b89dd459f
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 6b89dd459f
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest08
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "100"
+    creationTimestamp: "2025-09-16T12:38:49Z"
+    generation: 6
+    labels:
+      app: marathi-api
+      pod-template-hash: 7b566846b
+    name: marathi-api-7b566846b
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44810374"
+    uid: 143ac3f2-216b-4f6e-82d9-fbfb6d2d4ad1
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 7b566846b
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 7b566846b
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "8"
+          - name: MKL_NUM_THREADS
+            value: "8"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest09
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 6
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "107"
+    creationTimestamp: "2025-09-17T07:35:47Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: 8654c868b
+    name: marathi-api-8654c868b
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44840314"
+    uid: a4175797-a9d8-4743-86a3-0d9f9eb7058f
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: 8654c868b
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: 8654c868b
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "16"
+          - name: MKL_NUM_THREADS
+            value: "16"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest14
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "105"
+    creationTimestamp: "2025-09-17T07:09:42Z"
+    generation: 4
+    labels:
+      app: marathi-api
+      pod-template-hash: b844b86bc
+    name: marathi-api-b844b86bc
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathi-api
+      uid: 7c8d3429-f493-431a-80c9-e98849dbb0be
+    resourceVersion: "44826985"
+    uid: ed0df5f8-0dc2-417d-9d0c-79360e5f3e14
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: marathi-api
+        pod-template-hash: b844b86bc
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-api
+          pod-template-hash: b844b86bc
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - |
+            echo "Waiting for CUDA to be available"
+            until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+              sleep 2
+            done
+            echo "CUDA is available. Starting application"
+            exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+          env:
+          - name: NVIDIA_VISIBLE_DEVICES
+            value: all
+          - name: NVIDIA_DRIVER_CAPABILITIES
+            value: compute,utility
+          - name: OMP_NUM_THREADS
+            value: "16"
+          - name: MKL_NUM_THREADS
+            value: "16"
+          - name: TOKENIZERS_PARALLELISM
+            value: "false"
+          image: harbor.sesd.local/testharbor/marathi:marathitest13
+          imagePullPolicy: IfNotPresent
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          resources:
+            limits:
+              cpu: "8"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            requests:
+              cpu: "4"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 4
+    replicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

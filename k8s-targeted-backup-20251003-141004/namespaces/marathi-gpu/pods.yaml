@@ -1,0 +1,150 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-15T10:23:17+05:30"
+    creationTimestamp: "2025-09-17T08:06:01Z"
+    generateName: marathi-api-65776c785d-
+    labels:
+      app: marathi-api
+      pod-template-hash: 65776c785d
+    name: marathi-api-65776c785d-ts45m
+    namespace: marathi-gpu
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: marathi-api-65776c785d
+      uid: 916bbf8e-05d8-4bcc-99bb-138a624a7874
+    resourceVersion: "44845383"
+    uid: 939e8ee1-b98b-4551-9a2e-2128faf5d375
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - |
+        echo "Waiting for CUDA to be available"
+        until python3 -c "import torch; exit(0) if torch.cuda.is_available() else exit(1)"; do
+          sleep 2
+        done
+        echo "CUDA is available. Starting application"
+        exec gunicorn main:app -w 16 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --max-requests 0 --max-requests-jitter 0 --graceful-timeout 600 --keep-alive 90
+      env:
+      - name: NVIDIA_VISIBLE_DEVICES
+        value: all
+      - name: NVIDIA_DRIVER_CAPABILITIES
+        value: compute,utility
+      - name: OMP_NUM_THREADS
+        value: "16"
+      - name: MKL_NUM_THREADS
+        value: "16"
+      - name: TOKENIZERS_PARALLELISM
+        value: "false"
+      image: harbor.sesd.local/testharbor/marathi:marathitest15
+      imagePullPolicy: IfNotPresent
+      name: marathi
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      resources:
+        limits:
+          nvidia.com/gpu: "1"
+        requests:
+          nvidia.com/gpu: "1"
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-vkqpx
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: esds-7144-woker20
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-vkqpx
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-17T08:05:53Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-17T08:05:51Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-17T08:05:53Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-17T08:05:53Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-17T08:05:51Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://5aebe6b9778f605c9a3fe93824f572322eb95c701b59949d50924b5a7d975a6f
+      image: harbor.sesd.local/testharbor/marathi:marathitest15
+      imageID: harbor.sesd.local/testharbor/marathi@sha256:caf35133ecab1a7802e629bbb2043d166d4252252cfc8b82e720d82bc9a34007
+      lastState: {}
+      name: marathi
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-17T08:05:52Z"
+    hostIP: 10.48.222.24
+    hostIPs:
+    - ip: 10.48.222.24
+    phase: Running
+    podIP: 10.244.15.53
+    podIPs:
+    - ip: 10.244.15.53
+    qosClass: BestEffort
+    startTime: "2025-09-17T08:05:51Z"
+kind: List
+metadata:
+  resourceVersion: ""

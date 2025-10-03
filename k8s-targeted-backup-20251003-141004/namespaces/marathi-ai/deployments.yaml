@@ -1,0 +1,100 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"marathi-ai-deployment","namespace":"marathi-ai"},"spec":{"progressDeadlineSeconds":600,"replicas":20,"revisionHistoryLimit":10,"selector":{"matchLabels":{"app":"marathi-ai"}},"strategy":{"rollingUpdate":{"maxSurge":"25%","maxUnavailable":"25%"},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/restartedAt":"2025-07-30T11:23:10+05:30"},"labels":{"app":"marathi-ai"}},"spec":{"containers":[{"image":"harbor.sesd.local/testharbor/marathi-ai:33.0","imagePullPolicy":"Always","livenessProbe":{"failureThreshold":15,"httpGet":{"path":"/health","port":8000,"scheme":"HTTP"},"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":290},"name":"marathi","ports":[{"containerPort":8000,"protocol":"TCP"}],"readinessProbe":{"failureThreshold":15,"httpGet":{"path":"/health","port":8000,"scheme":"HTTP"},"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":290},"resources":{"limits":{"cpu":"12","memory":"26Gi"},"requests":{"cpu":"8","memory":"20Gi"}},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File"}],"dnsPolicy":"ClusterFirst","imagePullSecrets":[{"name":"harbor-secret"}],"restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{},"terminationGracePeriodSeconds":30}}}}
+    creationTimestamp: "2025-08-12T09:34:25Z"
+    generation: 106
+    name: marathi-ai-deployment
+    namespace: marathi-ai
+    resourceVersion: "49261105"
+    uid: ef7d7a3d-f53e-4adf-b2c9-7841e47410b2
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 50
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: marathi-ai
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:46+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathi-ai
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/marathi-ai:33.0
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: marathi
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "12"
+              memory: 26Gi
+            requests:
+              cpu: "8"
+              memory: 20Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 50
+    conditions:
+    - lastTransitionTime: "2025-08-18T09:03:25Z"
+      lastUpdateTime: "2025-08-18T09:03:25Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-08-12T09:34:25Z"
+      lastUpdateTime: "2025-08-20T08:58:31Z"
+      message: ReplicaSet "marathi-ai-deployment-7dfdfbcddd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 106
+    readyReplicas: 50
+    replicas: 50
+    updatedReplicas: 50
+kind: List
+metadata:
+  resourceVersion: ""

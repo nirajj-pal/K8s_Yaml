@@ -1,0 +1,256 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "5"
+      deployment.kubernetes.io/max-replicas: "7"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2025-06-12T06:19:28Z"
+    generation: 9
+    labels:
+      app: redis
+      pod-template-hash: 58756dcff7
+    name: redis-58756dcff7
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: redis
+      uid: 6c730a88-04c9-4a82-901c-c38c9ab94076
+    resourceVersion: "12655372"
+    uid: 930c56fe-d464-4e3f-9b4f-294ef5b9f95e
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: redis
+        pod-template-hash: 58756dcff7
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: redis
+          pod-template-hash: 58756dcff7
+      spec:
+        containers:
+        - command:
+          - redis-server
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: redis-secret
+          image: redis:latest
+          imagePullPolicy: Always
+          name: redis
+          ports:
+          - containerPort: 6379
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 9
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "5"
+      deployment.kubernetes.io/max-replicas: "7"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2025-06-11T11:33:37Z"
+    generation: 7
+    labels:
+      app: redis
+      pod-template-hash: 6b5bcbb6b6
+    name: redis-6b5bcbb6b6
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: redis
+      uid: 6c730a88-04c9-4a82-901c-c38c9ab94076
+    resourceVersion: "2055927"
+    uid: b4716734-5dfc-4d64-b1df-08da54b33e65
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: redis
+        pod-template-hash: 6b5bcbb6b6
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: redis
+          pod-template-hash: 6b5bcbb6b6
+      spec:
+        containers:
+        - image: redis:latest
+          imagePullPolicy: Always
+          name: redis
+          ports:
+          - containerPort: 6379
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 7
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "5"
+      deployment.kubernetes.io/max-replicas: "7"
+      deployment.kubernetes.io/revision: "4"
+    creationTimestamp: "2025-08-20T08:50:48Z"
+    generation: 4
+    labels:
+      app: redis
+      pod-template-hash: 749b6d8bc4
+    name: redis-749b6d8bc4
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: redis
+      uid: 6c730a88-04c9-4a82-901c-c38c9ab94076
+    resourceVersion: "42036838"
+    uid: e60de5b7-9b7d-43a1-abc4-8cb3bca2da16
+  spec:
+    replicas: 5
+    selector:
+      matchLabels:
+        app: redis
+        pod-template-hash: 749b6d8bc4
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: redis
+          pod-template-hash: 749b6d8bc4
+      spec:
+        containers:
+        - command:
+          - redis-server
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: redis-secret
+          image: redis:latest
+          imagePullPolicy: IfNotPresent
+          name: redis
+          ports:
+          - containerPort: 6379
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 5
+    fullyLabeledReplicas: 5
+    observedGeneration: 4
+    readyReplicas: 5
+    replicas: 5
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "5"
+      deployment.kubernetes.io/max-replicas: "7"
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2025-07-15T05:05:07Z"
+    generation: 9
+    labels:
+      app: redis
+      pod-template-hash: 8699fb594c
+    name: redis-8699fb594c
+    namespace: redis
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: redis
+      uid: 6c730a88-04c9-4a82-901c-c38c9ab94076
+    resourceVersion: "28439283"
+    uid: e3521bcf-6253-4dd7-96c4-44d7159c7fed
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: redis
+        pod-template-hash: 8699fb594c
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: redis
+          pod-template-hash: 8699fb594c
+      spec:
+        containers:
+        - command:
+          - redis-server
+          - --requirepass
+          - $(REDIS_PASSWORD)
+          env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: redis-secret
+          image: redis:latest
+          imagePullPolicy: IfNotPresent
+          name: redis
+          ports:
+          - containerPort: 6379
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 9
+    replicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

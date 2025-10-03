@@ -1,0 +1,548 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "10"
+      deployment.kubernetes.io/max-replicas: "15"
+      deployment.kubernetes.io/revision: "103"
+    creationTimestamp: "2025-09-26T07:08:24Z"
+    generation: 47
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "51901600"
+    uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+  spec:
+    replicas: 10
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: 5d98d4fd44
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: 5d98d4fd44
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio5
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 10
+    fullyLabeledReplicas: 10
+    observedGeneration: 47
+    readyReplicas: 10
+    replicas: 10
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "102"
+    creationTimestamp: "2025-09-25T10:35:37Z"
+    generation: 22
+    labels:
+      app: nipun
+      pod-template-hash: 5d9fbc7f7
+    name: nipun-deployment-5d9fbc7f7
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "50005907"
+    uid: a53511eb-010b-49b9-bfbe-7dd05ee4c4fa
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: 5d9fbc7f7
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: 5d9fbc7f7
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio17
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 22
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "10"
+      deployment.kubernetes.io/max-replicas: "15"
+      deployment.kubernetes.io/revision: "98"
+    creationTimestamp: "2025-09-23T14:10:01Z"
+    generation: 10
+    labels:
+      app: nipun
+      pod-template-hash: 64cccdf5df
+    name: nipun-deployment-64cccdf5df
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "48444531"
+    uid: 8b724d0c-f0c4-4618-a115-ecb1f601bbf4
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: 64cccdf5df
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: 64cccdf5df
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio13
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 10
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "100"
+    creationTimestamp: "2025-09-24T11:00:28Z"
+    generation: 6
+    labels:
+      app: nipun
+      pod-template-hash: 6ccbf57d9f
+    name: nipun-deployment-6ccbf57d9f
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "49005684"
+    uid: 59055c31-cdd7-46c0-83ea-7b30683cbe50
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: 6ccbf57d9f
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: 6ccbf57d9f
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio15
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 6
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "101"
+    creationTimestamp: "2025-09-24T13:51:59Z"
+    generation: 6
+    labels:
+      app: nipun
+      pod-template-hash: 79667b5d8d
+    name: nipun-deployment-79667b5d8d
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "49498115"
+    uid: dcabde19-5dce-4ffa-89bc-e961c00cf4e0
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: 79667b5d8d
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: 79667b5d8d
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio16
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 6
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "0"
+      deployment.kubernetes.io/max-replicas: "0"
+      deployment.kubernetes.io/revision: "99"
+    creationTimestamp: "2025-09-23T14:17:14Z"
+    generation: 35
+    labels:
+      app: nipun
+      pod-template-hash: fb6d7dbd6
+    name: nipun-deployment-fb6d7dbd6
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: nipun-deployment
+      uid: e522aa04-7122-4c6a-9c47-54f81be3cd9f
+    resourceVersion: "48937274"
+    uid: aae01af2-7331-44b4-bdc9-e23afbe4c73c
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: nipun
+        pod-template-hash: fb6d7dbd6
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+        creationTimestamp: null
+        labels:
+          app: nipun
+          pod-template-hash: fb6d7dbd6
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+            --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads
+            2
+          image: harbor.sesd.local/testharbor/nipun:new-minio14
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 90
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          name: nipun
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 290
+          resources:
+            limits:
+              cpu: "5"
+              memory: 12Gi
+            requests:
+              cpu: "5"
+              memory: 4Gi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: harbor-secret
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 35
+    replicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

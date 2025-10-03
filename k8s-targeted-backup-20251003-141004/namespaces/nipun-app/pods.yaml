@@ -1,0 +1,1575 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:15:03Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-2gsh2
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51894412"
+    uid: f6d9624e-98ee-47a3-8e99-33d177b79eca
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-l7pgt
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker14
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-l7pgt
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:14:42Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:14:41Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:41Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:41Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:14:41Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://9dbf2bc0492b2c4d5f1c9f84f6da7280e31be1686d1da1d403c0460b8abbcdc8
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://3ef41065d65aff82d454a706cb48eacf9897a9fe58095efaafec61ebd09c5e94
+          exitCode: 3
+          finishedAt: "2025-09-29T06:36:35Z"
+          reason: Error
+          startedAt: "2025-09-29T06:36:00Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:41:38Z"
+    hostIP: 10.48.222.29
+    hostIPs:
+    - ip: 10.48.222.29
+    phase: Running
+    podIP: 10.244.21.174
+    podIPs:
+    - ip: 10.244.21.174
+    qosClass: Burstable
+    startTime: "2025-09-26T13:14:41Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:08:32Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-62qx2
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51893962"
+    uid: daaeaa89-0f4c-4fab-bfdc-4ff05bb3d048
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-czggg
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker10
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-czggg
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:11Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:10Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:47Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:47Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:10Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://6348de227d6127b5f250a1027f6fd9f353e05bac2648e2861da4153ea62f7744
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://d7b2afcb4c6975c3bc9fc46254eac70c42cf53374667141bbdfc741484c0cf61
+          exitCode: 3
+          finishedAt: "2025-09-29T06:35:36Z"
+          reason: Error
+          startedAt: "2025-09-29T06:35:01Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:40:41Z"
+    hostIP: 10.48.222.22
+    hostIPs:
+    - ip: 10.48.222.22
+    phase: Running
+    podIP: 10.244.12.129
+    podIPs:
+    - ip: 10.244.12.129
+    qosClass: Burstable
+    startTime: "2025-09-26T13:08:10Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:05:31Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-kjb5w
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51893891"
+    uid: fffba325-6050-4e8f-906d-0a0cde909914
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k68n5
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker25
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-k68n5
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:05:10Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:05:09Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:39Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:39Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:05:09Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://35b6155138b186b881943323ff414b0916bd33dcf4f7b59fbe611fcc7cf7469f
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://69e3d5cd8828d282b6f95046e835b0a88faf0050af7369911d25619a3a088d49
+          exitCode: 3
+          finishedAt: "2025-09-29T06:35:29Z"
+          reason: Error
+          startedAt: "2025-09-29T06:34:53Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:40:34Z"
+    hostIP: 10.48.222.40
+    hostIPs:
+    - ip: 10.48.222.40
+    phase: Running
+    podIP: 10.244.31.73
+    podIPs:
+    - ip: 10.244.31.73
+    qosClass: Burstable
+    startTime: "2025-09-26T13:05:09Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:08:32Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-ncxhd
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51893377"
+    uid: e5e60bd8-af4b-4ccb-9b39-caa2515430eb
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-gk5sn
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker17
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-gk5sn
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:11Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:10Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:40:40Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:40:40Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:08:10Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://7cb492faca71440ecefdd902a91595e147550ffe7b29cb33c77322e3714b142a
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://e9ae58ae284bd5fa20b86fe462ae085c4f655329f9804f59850680865bf353fa
+          exitCode: 3
+          finishedAt: "2025-09-29T06:34:25Z"
+          reason: Error
+          startedAt: "2025-09-29T06:33:50Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:39:33Z"
+    hostIP: 10.48.222.32
+    hostIPs:
+    - ip: 10.48.222.32
+    phase: Running
+    podIP: 10.244.25.120
+    podIPs:
+    - ip: 10.244.25.120
+    qosClass: Burstable
+    startTime: "2025-09-26T13:08:10Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:07:47Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-nqwpr
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51893753"
+    uid: f022b2d0-2b92-418f-8320-d1097c3d08d8
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zq2qf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker19
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zq2qf
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:07:26Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:07:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:41:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:07:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://ae4840e80fd41dbcb8ced681cc139b1d5a69fea69a011a81541d68bd4a373be7
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://56db9d193da590631369a222d6536d539c20f41903c586c926dbb3e00875f865
+          exitCode: 3
+          finishedAt: "2025-09-29T06:35:19Z"
+          reason: Error
+          startedAt: "2025-09-29T06:34:45Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:40:23Z"
+    hostIP: 10.48.222.34
+    hostIPs:
+    - ip: 10.48.222.34
+    phase: Running
+    podIP: 10.244.26.124
+    podIPs:
+    - ip: 10.244.26.124
+    qosClass: Burstable
+    startTime: "2025-09-26T13:07:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:13:03Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-rwk9r
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51893124"
+    uid: d74ec07d-abb6-414d-bfaf-7735186021fb
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zbls8
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker26
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zbls8
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:42Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:41Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:40:11Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:40:11Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:41Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://6f01c40a1f571884d874fc87e50c5b71f909a8470ed1f4ef22e32ca18141d30e
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://2435b301ccecdfc18575c1f38b1eed3249da0449a28c0943dee9d6c8faeed71f
+          exitCode: 3
+          finishedAt: "2025-09-29T06:34:05Z"
+          reason: Error
+          startedAt: "2025-09-29T06:33:29Z"
+      name: nipun
+      ready: true
+      restartCount: 576
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:39:11Z"
+    hostIP: 10.48.222.41
+    hostIPs:
+    - ip: 10.48.222.41
+    phase: Running
+    podIP: 10.244.32.74
+    podIPs:
+    - ip: 10.244.32.74
+    qosClass: Burstable
+    startTime: "2025-09-26T13:12:41Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:03:46Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-sqflp
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51894145"
+    uid: f3549b67-be09-487a-babf-3eaf52d47f8a
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-qkjb8
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker20
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-qkjb8
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:03:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:03:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:10Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:10Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:03:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://ea65b9c42cfa19b8e66e578d64ee6da2111b35bcb40c23bc8fb7c74b11b57eeb
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://574db8a281576228040cf3d5327a867eb8cc2086a3ae9dc9bb446daa300c93aa
+          exitCode: 3
+          finishedAt: "2025-09-29T06:36:03Z"
+          reason: Error
+          startedAt: "2025-09-29T06:35:28Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:41:05Z"
+    hostIP: 10.48.222.35
+    hostIPs:
+    - ip: 10.48.222.35
+    phase: Running
+    podIP: 10.244.27.113
+    podIPs:
+    - ip: 10.244.27.113
+    qosClass: Burstable
+    startTime: "2025-09-26T13:03:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:10:02Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-v5554
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51892946"
+    uid: acc39453-f7a6-44a3-9a1a-baeb43dc3a4b
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zvtf9
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker22
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zvtf9
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:09:41Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:09:40Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:39:51Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:39:51Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:09:40Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://f9ad84793f74f795f5ec3223826b8911eaf070053fe12a151598719187683b07
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://d8260c166161c58e129e53ed98a6d86e02d0601b5931f0383a4aa912e7699398
+          exitCode: 3
+          finishedAt: "2025-09-29T06:33:42Z"
+          reason: Error
+          startedAt: "2025-09-29T06:33:07Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:38:49Z"
+    hostIP: 10.48.222.37
+    hostIPs:
+    - ip: 10.48.222.37
+    phase: Running
+    podIP: 10.244.28.82
+    podIPs:
+    - ip: 10.244.28.82
+    qosClass: Burstable
+    startTime: "2025-09-26T13:09:40Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T13:13:03Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-vk98p
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51892864"
+    uid: dac31574-8df2-4287-8412-62855dd65628
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cffcw
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker21
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-cffcw
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:42Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:41Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:39:41Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:39:41Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T13:12:41Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://82ad104f50024ced6a09cb97c35743ac5e1942854835a8c9b2ae7499ad49f004
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://ff67a2e31d4b98071a13658808214fc13a94e04451ac28e259620bfb5d9ca3e3
+          exitCode: 3
+          finishedAt: "2025-09-29T06:33:32Z"
+          reason: Error
+          startedAt: "2025-09-29T06:32:56Z"
+      name: nipun
+      ready: true
+      restartCount: 576
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:38:35Z"
+    hostIP: 10.48.222.36
+    hostIPs:
+    - ip: 10.48.222.36
+    phase: Running
+    podIP: 10.244.33.115
+    podIPs:
+    - ip: 10.244.33.115
+    qosClass: Burstable
+    startTime: "2025-09-26T13:12:41Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:47+05:30"
+    creationTimestamp: "2025-09-26T07:08:37Z"
+    generateName: nipun-deployment-5d98d4fd44-
+    labels:
+      app: nipun
+      pod-template-hash: 5d98d4fd44
+    name: nipun-deployment-5d98d4fd44-w8xtd
+    namespace: nipun-app
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: nipun-deployment-5d98d4fd44
+      uid: 1e2112c0-adcf-481a-b768-6f4118786c8c
+    resourceVersion: "51894182"
+    uid: fd48fcac-769b-4ac7-af31-70b296f44177
+  spec:
+    containers:
+    - command:
+      - sh
+      - -c
+      - exec gunicorn main:app -w 8 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+        --timeout 300 --graceful-timeout 300 --worker-connections 1000 --threads 2
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 90
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      name: nipun
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 15
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 30
+        successThreshold: 1
+        timeoutSeconds: 290
+      resources:
+        limits:
+          cpu: "5"
+          memory: 12Gi
+        requests:
+          cpu: "5"
+          memory: 4Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rwwss
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: harbor-secret
+    nodeName: worker15
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-rwwss
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T07:08:16Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T07:08:15Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:15Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-29T06:42:15Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-09-26T07:08:15Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://c181409a0a6f525fe9b86e71c30e856774dbb6a8fba950e7b3aea8e601946778
+      image: harbor.sesd.local/testharbor/nipun:new-minio5
+      imageID: harbor.sesd.local/testharbor/nipun@sha256:3233bed000c01abffe34ac24a5406ca3dc647818fb81e569f3143975fdaff439
+      lastState:
+        terminated:
+          containerID: containerd://3f917e4a00bc18c38f3aaf87d7efd32bf276c7d3017cf2f7a36fd756169f809a
+          exitCode: 3
+          finishedAt: "2025-09-29T06:36:00Z"
+          reason: Error
+          startedAt: "2025-09-29T06:35:25Z"
+      name: nipun
+      ready: true
+      restartCount: 577
+      started: true
+      state:
+        running:
+          startedAt: "2025-09-29T06:41:06Z"
+    hostIP: 10.48.222.30
+    hostIPs:
+    - ip: 10.48.222.30
+    phase: Running
+    podIP: 10.244.22.181
+    podIPs:
+    - ip: 10.244.22.181
+    qosClass: Burstable
+    startTime: "2025-09-26T07:08:15Z"
+kind: List
+metadata:
+  resourceVersion: ""

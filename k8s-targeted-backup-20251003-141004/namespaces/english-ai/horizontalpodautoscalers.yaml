@@ -1,0 +1,56 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"name":"english-ai-hpa","namespace":"english-ai"},"spec":{"maxReplicas":30,"metrics":[{"resource":{"name":"cpu","target":{"averageUtilization":60,"type":"Utilization"}},"type":"Resource"},{"resource":{"name":"memory","target":{"averageUtilization":60,"type":"Utilization"}},"type":"Resource"}],"minReplicas":3,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"english-ai-deployment"}}}
+    creationTimestamp: "2025-06-25T09:58:19Z"
+    name: english-ai-hpa
+    namespace: english-ai
+    resourceVersion: "17126321"
+    uid: 71cc272c-2202-4252-9ab2-96515d8cd991
+  spec:
+    maxReplicas: 30
+    metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 60
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 60
+          type: Utilization
+      type: Resource
+    minReplicas: 3
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: english-ai-deployment
+  status:
+    conditions:
+    - lastTransitionTime: "2025-06-25T09:58:31Z"
+      message: the HPA controller was able to get the target's current scale
+      reason: SucceededGetScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2025-07-28T12:49:34Z"
+      message: scaling is disabled since the replica count of the target is zero
+      reason: ScalingDisabled
+      status: "False"
+      type: ScalingActive
+    - lastTransitionTime: "2025-07-27T06:08:06Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics: null
+    desiredReplicas: 0
+    lastScaleTime: "2025-07-21T11:25:19Z"
+kind: List
+metadata:
+  resourceVersion: ""

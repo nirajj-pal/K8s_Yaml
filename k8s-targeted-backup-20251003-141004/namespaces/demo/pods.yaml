@@ -1,0 +1,412 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:44+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: marathidemo-deployment
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:50:44Z"
+    generateName: marathidemo-deployment-5879b6ddff-
+    labels:
+      app: marathidemo
+      pod-template-hash: 5879b6ddff
+    name: marathidemo-deployment-5879b6ddff-cp89d
+    namespace: demo
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: marathidemo-deployment-5879b6ddff
+      uid: 7d5e274e-02f0-41b1-9ea1-4041cedd4b03
+    resourceVersion: "48135958"
+    uid: 72f7aef8-141f-4aad-b543-585c866e9f8c
+  spec:
+    containers:
+    - env:
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: LD_PRELOAD
+        value: /opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      image: harbor.sesd.local/testharbor/marathi-ai:1.0
+      imagePullPolicy: IfNotPresent
+      name: marathidemo
+      ports:
+      - containerPort: 80
+        protocol: TCP
+      resources:
+        limits:
+          cpu: 500m
+          memory: 512Mi
+        requests:
+          cpu: 200m
+          memory: 256Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-z7h6h
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_marathidemo.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_marathidemo.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_marathidemo.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: marathidemo-deployment-5879b6ddff
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"marathidemo","image":"harbor.sesd.local/testharbor/marathi-ai:1.0"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: marathidemo-deployment
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-z7h6h
+        readOnly: true
+    nodeName: worker23
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-z7h6h
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:46Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:48Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:44Z"
+      message: 'containers with unready status: [marathidemo]'
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:44Z"
+      message: 'containers with unready status: [marathidemo]'
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:44Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+      imageID: ""
+      lastState: {}
+      name: marathidemo
+      ready: false
+      restartCount: 0
+      started: false
+      state:
+        waiting:
+          reason: PodInitializing
+    hostIP: 10.48.222.38
+    hostIPs:
+    - ip: 10.48.222.38
+    initContainerStatuses:
+    - containerID: containerd://3ef863be95a73599b098e84ae682fdfaa298d262de30f00725b8c064693ca938
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://3ef863be95a73599b098e84ae682fdfaa298d262de30f00725b8c064693ca938
+          exitCode: 0
+          finishedAt: "2025-08-20T08:50:47Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:50:46Z"
+    phase: Pending
+    podIP: 10.244.29.92
+    podIPs:
+    - ip: 10.244.29.92
+    qosClass: Burstable
+    startTime: "2025-08-20T08:50:44Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2025-08-13T04:58:07Z"
+    generateName: marathidemo-deployment-587b46d869-
+    labels:
+      app: marathidemo
+      pod-template-hash: 587b46d869
+    name: marathidemo-deployment-587b46d869-r6m85
+    namespace: demo
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: marathidemo-deployment-587b46d869
+      uid: 727a9044-b001-4d35-ba31-b4c7d75ffd40
+    resourceVersion: "54211878"
+    uid: 0b1d1a8b-7eed-4688-ada1-b35d346a9c11
+  spec:
+    containers:
+    - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+      imagePullPolicy: IfNotPresent
+      name: marathidemo
+      ports:
+      - containerPort: 80
+        protocol: TCP
+      resources:
+        limits:
+          cpu: 500m
+          memory: 512Mi
+        requests:
+          cpu: 200m
+          memory: 256Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-t7gt7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: worker20
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-t7gt7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-13T04:58:23Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-13T04:58:09Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-13T04:58:09Z"
+      message: 'containers with unready status: [marathidemo]'
+      reason: ContainersNotReady
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-13T04:58:09Z"
+      message: 'containers with unready status: [marathidemo]'
+      reason: ContainersNotReady
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-13T04:58:07Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+      imageID: ""
+      lastState: {}
+      name: marathidemo
+      ready: false
+      restartCount: 0
+      started: false
+      state:
+        waiting:
+          message: Back-off pulling image "harbor.sesd.local/testharbor/marathi-ai:1.0"
+          reason: ImagePullBackOff
+    hostIP: 10.48.222.35
+    hostIPs:
+    - ip: 10.48.222.35
+    phase: Pending
+    podIP: 10.244.27.57
+    podIPs:
+    - ip: 10.244.27.57
+    qosClass: Burstable
+    startTime: "2025-08-13T04:58:09Z"
+kind: List
+metadata:
+  resourceVersion: ""

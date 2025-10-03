@@ -1,0 +1,1070 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: ingress-nginx-controller
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:51:26Z"
+    generateName: ingress-nginx-controller-5f668f4cdf-
+    labels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: ingress-nginx
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: ingress-nginx
+      app.kubernetes.io/part-of: ingress-nginx
+      app.kubernetes.io/version: 1.12.3
+      helm.sh/chart: ingress-nginx-4.12.3
+      pod-template-hash: 5f668f4cdf
+    name: ingress-nginx-controller-5f668f4cdf-b5v9g
+    namespace: ingress-nginx
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ingress-nginx-controller-5f668f4cdf
+      uid: 8ce6c0d3-a44d-47b0-beb7-cab8f1e7d0e6
+    resourceVersion: "41543111"
+    uid: b8a5bcb1-1d8a-40a5-9715-589802267b18
+  spec:
+    containers:
+    - args:
+      - /nginx-ingress-controller
+      - --publish-service=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --election-id=ingress-nginx-leader
+      - --controller-class=k8s.io/ingress-nginx
+      - --ingress-class=nginx
+      - --configmap=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --validating-webhook=:8443
+      - --validating-webhook-certificate=/usr/local/certificates/cert
+      - --validating-webhook-key=/usr/local/certificates/key
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: LD_PRELOAD
+        value: /usr/local/lib/libmimalloc.so:/opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      image: registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /wait-shutdown
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: controller
+      ports:
+      - containerPort: 80
+        name: http
+        protocol: TCP
+      - containerPort: 443
+        name: https
+        protocol: TCP
+      - containerPort: 8443
+        name: webhook
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 90Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - ALL
+        readOnlyRootFilesystem: false
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /usr/local/certificates/
+        name: webhook-cert
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-48q9t
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_controller.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: ingress-nginx-controller-5f668f4cdf
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"controller","image":"registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: ingress-nginx-controller
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-48q9t
+        readOnly: true
+    nodeName: worker14
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: ingress-nginx
+    serviceAccountName: ingress-nginx
+    terminationGracePeriodSeconds: 300
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: webhook-cert
+      secret:
+        defaultMode: 420
+        secretName: ingress-nginx-admission
+    - name: kube-api-access-48q9t
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:28Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:29Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:47Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:47Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:26Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://e00da1234fc5ccfa97d70ec953897da4332e200b454312e48227830bc1411ce9
+      image: sha256:158e2f2d90f2171e72d1eff54855d96dca71c4f3223d47d5d823fdee6fd256d8
+      imageID: registry.k8s.io/ingress-nginx/controller@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      lastState: {}
+      name: controller
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:51:34Z"
+    hostIP: 10.48.222.29
+    hostIPs:
+    - ip: 10.48.222.29
+    initContainerStatuses:
+    - containerID: containerd://453e588ee0c16dc453cd9efcaeb1b63b9bfde84fdec8dd2339cf51a5ac1fe2de
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://453e588ee0c16dc453cd9efcaeb1b63b9bfde84fdec8dd2339cf51a5ac1fe2de
+          exitCode: 0
+          finishedAt: "2025-08-20T08:51:28Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:51:27Z"
+    phase: Running
+    podIP: 10.244.21.124
+    podIPs:
+    - ip: 10.244.21.124
+    qosClass: Burstable
+    startTime: "2025-08-20T08:51:26Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: ingress-nginx-controller
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:51:06Z"
+    generateName: ingress-nginx-controller-5f668f4cdf-
+    labels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: ingress-nginx
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: ingress-nginx
+      app.kubernetes.io/part-of: ingress-nginx
+      app.kubernetes.io/version: 1.12.3
+      helm.sh/chart: ingress-nginx-4.12.3
+      pod-template-hash: 5f668f4cdf
+    name: ingress-nginx-controller-5f668f4cdf-hs4qt
+    namespace: ingress-nginx
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ingress-nginx-controller-5f668f4cdf
+      uid: 8ce6c0d3-a44d-47b0-beb7-cab8f1e7d0e6
+    resourceVersion: "42036784"
+    uid: 19a63553-5352-4d17-9956-4e0af238b133
+  spec:
+    containers:
+    - args:
+      - /nginx-ingress-controller
+      - --publish-service=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --election-id=ingress-nginx-leader
+      - --controller-class=k8s.io/ingress-nginx
+      - --ingress-class=nginx
+      - --configmap=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --validating-webhook=:8443
+      - --validating-webhook-certificate=/usr/local/certificates/cert
+      - --validating-webhook-key=/usr/local/certificates/key
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: LD_PRELOAD
+        value: /usr/local/lib/libmimalloc.so:/opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      image: registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /wait-shutdown
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: controller
+      ports:
+      - containerPort: 80
+        name: http
+        protocol: TCP
+      - containerPort: 443
+        name: https
+        protocol: TCP
+      - containerPort: 8443
+        name: webhook
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 90Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - ALL
+        readOnlyRootFilesystem: false
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /usr/local/certificates/
+        name: webhook-cert
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xqzft
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_controller.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: ingress-nginx-controller-5f668f4cdf
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"controller","image":"registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: ingress-nginx-controller
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xqzft
+        readOnly: true
+    nodeName: esds-7144-testing-server
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: ingress-nginx
+    serviceAccountName: ingress-nginx
+    terminationGracePeriodSeconds: 300
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: webhook-cert
+      secret:
+        defaultMode: 420
+        secretName: ingress-nginx-admission
+    - name: kube-api-access-xqzft
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:07Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:08Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:06Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://5ab5a2e3fd4fcfe7b2368ffd7c7f25cfc0f876b7e9751e1e6f438bbb0a99b564
+      image: sha256:158e2f2d90f2171e72d1eff54855d96dca71c4f3223d47d5d823fdee6fd256d8
+      imageID: registry.k8s.io/ingress-nginx/controller@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      lastState: {}
+      name: controller
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:51:08Z"
+    hostIP: 10.48.222.16
+    hostIPs:
+    - ip: 10.48.222.16
+    initContainerStatuses:
+    - containerID: containerd://6ee017bdc2b8178ea41af44121336123c2245eb49f097c8aeb1d9949f1230969
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://6ee017bdc2b8178ea41af44121336123c2245eb49f097c8aeb1d9949f1230969
+          exitCode: 0
+          finishedAt: "2025-08-20T08:51:07Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:51:06Z"
+    phase: Running
+    podIP: 10.244.10.126
+    podIPs:
+    - ip: 10.244.10.126
+    qosClass: Burstable
+    startTime: "2025-08-20T08:51:06Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      dynakube.dynatrace.com/injected: "true"
+      kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+      metadata-enrichment.dynatrace.com/injected: "true"
+      metadata.dynatrace.com: '{}'
+      metadata.dynatrace.com/k8s.workload.kind: deployment
+      metadata.dynatrace.com/k8s.workload.name: ingress-nginx-controller
+      oneagent.dynatrace.com/injected: "true"
+    creationTimestamp: "2025-08-20T08:50:45Z"
+    generateName: ingress-nginx-controller-5f668f4cdf-
+    labels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: ingress-nginx
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: ingress-nginx
+      app.kubernetes.io/part-of: ingress-nginx
+      app.kubernetes.io/version: 1.12.3
+      helm.sh/chart: ingress-nginx-4.12.3
+      pod-template-hash: 5f668f4cdf
+    name: ingress-nginx-controller-5f668f4cdf-xwkx6
+    namespace: ingress-nginx
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ingress-nginx-controller-5f668f4cdf
+      uid: 8ce6c0d3-a44d-47b0-beb7-cab8f1e7d0e6
+    resourceVersion: "42036958"
+    uid: 4c14ca8c-248e-49af-8589-ee1202f7c059
+  spec:
+    containers:
+    - args:
+      - /nginx-ingress-controller
+      - --publish-service=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --election-id=ingress-nginx-leader
+      - --controller-class=k8s.io/ingress-nginx
+      - --ingress-class=nginx
+      - --configmap=$(POD_NAMESPACE)/ingress-nginx-controller
+      - --validating-webhook=:8443
+      - --validating-webhook-certificate=/usr/local/certificates/cert
+      - --validating-webhook-key=/usr/local/certificates/key
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: LD_PRELOAD
+        value: /usr/local/lib/libmimalloc.so:/opt/dynatrace/oneagent-paas/agent/lib64/liboneagentproc.so
+      - name: DT_DEPLOYMENT_METADATA
+        value: orchestration_tech=Operator-application_monitoring;script_version=v1.6.1;orchestrator_id=e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      image: registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /wait-shutdown
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: controller
+      ports:
+      - containerPort: 80
+        name: http
+        protocol: TCP
+      - containerPort: 443
+        name: https
+        protocol: TCP
+      - containerPort: 8443
+        name: webhook
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 10254
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 90Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - ALL
+        readOnlyRootFilesystem: false
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /usr/local/certificates/
+        name: webhook-cert
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fgdpj
+        readOnly: true
+      - mountPath: /etc/ld.so.preload
+        name: oneagent-share
+        subPath: ld.so.preload
+      - mountPath: /opt/dynatrace/oneagent-paas
+        name: oneagent-bin
+      - mountPath: /var/lib/dynatrace/oneagent/agent/config/container.conf
+        name: oneagent-share
+        subPath: container_controller.conf
+      - mountPath: /var/lib/dynatrace/oneagent/agent/customkeys/custom.pem
+        name: oneagent-share
+        subPath: custom.pem
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.properties
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.properties
+      - mountPath: /var/lib/dynatrace/enrichment/dt_metadata.json
+        name: metadata-enrichment
+        subPath: dt_metadata_controller.json
+      - mountPath: /var/lib/dynatrace/enrichment/endpoint
+        name: metadata-enrichment-endpoint
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - init
+      env:
+      - name: FAILURE_POLICY
+        value: silent
+      - name: K8S_PODNAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: K8S_PODUID
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.uid
+      - name: K8S_BASEPODNAME
+        value: ingress-nginx-controller-5f668f4cdf
+      - name: K8S_CLUSTER_ID
+        value: e433c207-4ab9-4b8c-aa9d-9a7096cae748
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: K8S_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: CONTAINER_INFO
+        value: '[{"name":"controller","image":"registry.k8s.io/ingress-nginx/controller:v1.12.3@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee"}]'
+      - name: FLAVOR
+      - name: TECHNOLOGIES
+        value: all
+      - name: INSTALLPATH
+        value: /opt/dynatrace/oneagent-paas
+      - name: INSTALLER_URL
+      - name: VERSION
+        value: 1.319.76.20250819-104206
+      - name: ONEAGENT_INJECTED
+        value: "true"
+      - name: METADATA_ENRICHMENT_INJECTED
+        value: "true"
+      - name: DT_CLUSTER_NAME
+        value: dynakube
+      - name: DT_ENTITY_ID
+        value: KUBERNETES_CLUSTER-2F107D75B21079E5
+      - name: DT_WORKLOAD_KIND
+        value: deployment
+      - name: DT_WORKLOAD_NAME
+        value: ingress-nginx-controller
+      - name: DT_WORKLOAD_ANNOTATIONS
+        value: '{}'
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imagePullPolicy: IfNotPresent
+      name: dynatrace-operator
+      resources:
+        limits:
+          cpu: 100m
+          memory: 60Mi
+        requests:
+          cpu: 30m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        privileged: false
+        readOnlyRootFilesystem: true
+        runAsGroup: 82
+        runAsNonRoot: true
+        runAsUser: 101
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/bin
+        name: oneagent-bin
+      - mountPath: /mnt/share
+        name: oneagent-share
+      - mountPath: /mnt/config
+        name: injection-config
+      - mountPath: /tmp/enrichment
+        name: metadata-enrichment
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fgdpj
+        readOnly: true
+    nodeName: worker24
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: ingress-nginx
+    serviceAccountName: ingress-nginx
+    terminationGracePeriodSeconds: 300
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: webhook-cert
+      secret:
+        defaultMode: 420
+        secretName: ingress-nginx-admission
+    - name: kube-api-access-fgdpj
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+    - name: injection-config
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-dynakube-config
+    - csi:
+        driver: csi.oneagent.dynatrace.com
+        readOnly: false
+        volumeAttributes:
+          dynakube: dynakube
+          mode: app
+          retryTimeout: 10m0s
+      name: oneagent-bin
+    - emptyDir: {}
+      name: oneagent-share
+    - name: metadata-enrichment-endpoint
+      secret:
+        defaultMode: 420
+        secretName: dynatrace-metadata-enrichment-endpoint
+    - emptyDir: {}
+      name: metadata-enrichment
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:47Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:47Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:06Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:51:06Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2025-08-20T08:50:45Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://2be61882695a29ed0da63df38b99b304c7dd9b2ca52d4f7fcbe9957c2e62ce7b
+      image: sha256:158e2f2d90f2171e72d1eff54855d96dca71c4f3223d47d5d823fdee6fd256d8
+      imageID: registry.k8s.io/ingress-nginx/controller@sha256:ac444cd9515af325ba577b596fe4f27a34be1aa330538e8b317ad9d6c8fb94ee
+      lastState: {}
+      name: controller
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2025-08-20T08:50:47Z"
+    hostIP: 10.48.222.39
+    hostIPs:
+    - ip: 10.48.222.39
+    initContainerStatuses:
+    - containerID: containerd://633b25a2222c4865d9fdee5d5dad5c28e692092346f493eff085026235755c22
+      image: public.ecr.aws/dynatrace/dynatrace-operator:v1.6.1
+      imageID: public.ecr.aws/dynatrace/dynatrace-operator@sha256:14ff416ed28b09a1ac719cf71b88ec91b15b04654592c9d64e7bf48d4511d1c8
+      lastState: {}
+      name: dynatrace-operator
+      ready: true
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://633b25a2222c4865d9fdee5d5dad5c28e692092346f493eff085026235755c22
+          exitCode: 0
+          finishedAt: "2025-08-20T08:50:46Z"
+          reason: Completed
+          startedAt: "2025-08-20T08:50:46Z"
+    phase: Running
+    podIP: 10.244.30.85
+    podIPs:
+    - ip: 10.244.30.85
+    qosClass: Burstable
+    startTime: "2025-08-20T08:50:45Z"
+kind: List
+metadata:
+  resourceVersion: ""

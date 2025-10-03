@@ -1,0 +1,39 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBTCCAe2gAwIBAgIIT3F3HH6IDD4wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczAeFw0yNTA2MDIxNjA4MjhaFw0zNTA1MzExNjEzMjhaMBUx
+      EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDdqdKLOivBBcaUJYTkQ2jOLgH379ZJ2g5+Dv3qi77Sl3Cj3CduDKd6aoKH
+      1L7cCEaAz9hWYYSyg29SHJrzji/0zjiNBBsO5FuWXvBn3lcHFzwiambZEapmHM65
+      F5ImWOLRvbErgu3aPfl4+FbWKaADRoIKmT6lEX5t60a/G2ORLZwRg+SXLWijMZ5P
+      Gg6g4F+czhF3GYnzWhC5xkwCRORJq0fL6D2WVj5eglVSxdltewxTCMRrTgGgKlKL
+      dVCSq6ONEHAcXUgMSQs6RNDInGvjwj8JUNfUfPN81GV6oD1F3LzFW1rxu7YAmb0J
+      viWg94TeqYvVp2GJpETvIEqsevvfAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRQdZSQOywXxB1kn4qfmuyI/z1/LjAV
+      BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQALfSG1EXRH
+      lDNreaQMg1hvuEelSlMRyzRtVA2utCYSK55CkVz6/aNNrby55mrSPZRSh7TsAq0l
+      OhIUIVsNG2L9XMhpB5925bgV6oiYyC3gR5jssfrswcE6JjIKOxu8EIu13A1JCvWi
+      VTsI7o8gYPS++v9NXlpNwONBwLdpQSAS+VUKJDtbCtobZLWp+EBFqWRIPex1XtEZ
+      yS2LyQ20OzvcgStezsPpS62HhTW63ouDvBPXqVO1eB/I8VnaHf3LghcTd+CMfuYx
+      vdawLVzK4GFnLZcsBwF31/HVA/8NVUHvjqPyBHUwkcTTTUHxlYVp6J45hkQzttoz
+      fMKPcDGBRYOL
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-08-04T11:07:35Z"
+    name: kube-root-ca.crt
+    namespace: marathi-gpu
+    resourceVersion: "19681766"
+    uid: 2312d967-dcb8-41ed-899f-0a0ac2b8bfaf
+kind: List
+metadata:
+  resourceVersion: ""

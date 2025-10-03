@@ -1,0 +1,79 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"marathidemo"},"name":"marathidemo-deployment","namespace":"demo"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"marathidemo"}},"template":{"metadata":{"labels":{"app":"marathidemo"}},"spec":{"containers":[{"image":"harbor.sesd.local/testharbor/marathi-ai:1.0","name":"marathidemo","ports":[{"containerPort":80}],"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"200m","memory":"256Mi"}}}]}}}}
+    creationTimestamp: "2025-07-31T10:23:22Z"
+    generation: 2
+    labels:
+      app: marathidemo
+    name: marathidemo-deployment
+    namespace: demo
+    resourceVersion: "28445070"
+    uid: 040d4a9c-e48c-4335-8cd9-18668c2846cb
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: marathidemo
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:44+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathidemo
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+          imagePullPolicy: IfNotPresent
+          name: marathidemo
+          ports:
+          - containerPort: 80
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastTransitionTime: "2025-08-13T04:54:41Z"
+      lastUpdateTime: "2025-08-13T04:54:41Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    - lastTransitionTime: "2025-08-20T09:00:45Z"
+      lastUpdateTime: "2025-08-20T09:00:45Z"
+      message: ReplicaSet "marathidemo-deployment-5879b6ddff" has timed out progressing.
+      reason: ProgressDeadlineExceeded
+      status: "False"
+      type: Progressing
+    observedGeneration: 2
+    replicas: 2
+    unavailableReplicas: 2
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""

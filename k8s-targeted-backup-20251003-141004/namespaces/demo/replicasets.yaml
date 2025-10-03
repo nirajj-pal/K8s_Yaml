@@ -1,0 +1,129 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2025-08-20T08:50:44Z"
+    generation: 1
+    labels:
+      app: marathidemo
+      pod-template-hash: 5879b6ddff
+    name: marathidemo-deployment-5879b6ddff
+    namespace: demo
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathidemo-deployment
+      uid: 040d4a9c-e48c-4335-8cd9-18668c2846cb
+    resourceVersion: "28437582"
+    uid: 7d5e274e-02f0-41b1-9ea1-4041cedd4b03
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: marathidemo
+        pod-template-hash: 5879b6ddff
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:44+05:30"
+        creationTimestamp: null
+        labels:
+          app: marathidemo
+          pod-template-hash: 5879b6ddff
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+          imagePullPolicy: IfNotPresent
+          name: marathidemo
+          ports:
+          - containerPort: 80
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2025-07-31T10:23:22Z"
+    generation: 1
+    labels:
+      app: marathidemo
+      pod-template-hash: 587b46d869
+    name: marathidemo-deployment-587b46d869
+    namespace: demo
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: marathidemo-deployment
+      uid: 040d4a9c-e48c-4335-8cd9-18668c2846cb
+    resourceVersion: "24487518"
+    uid: 727a9044-b001-4d35-ba31-b4c7d75ffd40
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: marathidemo
+        pod-template-hash: 587b46d869
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: marathidemo
+          pod-template-hash: 587b46d869
+      spec:
+        containers:
+        - image: harbor.sesd.local/testharbor/marathi-ai:1.0
+          imagePullPolicy: IfNotPresent
+          name: marathidemo
+          ports:
+          - containerPort: 80
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    replicas: 1
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,810 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-18T08:58:57Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/name: node-feature-discovery
+      pod-template-hash: 788b5ff85b
+      role: gc
+    name: gpu-operator-1755507535-node-feature-discovery-gc-788b5ff85b
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator-1755507535-node-feature-discovery-gc
+      uid: 90a6d909-8e3e-4924-9e59-e2e9b43c57d9
+    resourceVersion: "28438693"
+    uid: d4781a17-92dc-4799-8a72-2cc7861b9ae1
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app.kubernetes.io/instance: gpu-operator-1755507535
+        app.kubernetes.io/name: node-feature-discovery
+        pod-template-hash: 788b5ff85b
+        role: gc
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/name: node-feature-discovery
+          pod-template-hash: 788b5ff85b
+          role: gc
+      spec:
+        containers:
+        - args:
+          - -gc-interval=1h
+          command:
+          - nfd-gc
+          env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          image: registry.k8s.io/nfd/node-feature-discovery:v0.17.3
+          imagePullPolicy: IfNotPresent
+          name: gc
+          ports:
+          - containerPort: 8081
+            name: metrics
+            protocol: TCP
+          resources:
+            limits:
+              memory: 1Gi
+            requests:
+              cpu: 10m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirstWithHostNet
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: node-feature-discovery
+        serviceAccountName: node-feature-discovery
+        terminationGracePeriodSeconds: 30
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-20T08:50:45Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/name: node-feature-discovery
+      pod-template-hash: 855bc84845
+      role: gc
+    name: gpu-operator-1755507535-node-feature-discovery-gc-855bc84845
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator-1755507535-node-feature-discovery-gc
+      uid: 90a6d909-8e3e-4924-9e59-e2e9b43c57d9
+    resourceVersion: "28438428"
+    uid: 6e1fe882-a0a0-4829-8e4a-560a7f32dbcb
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app.kubernetes.io/instance: gpu-operator-1755507535
+        app.kubernetes.io/name: node-feature-discovery
+        pod-template-hash: 855bc84845
+        role: gc
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/name: node-feature-discovery
+          pod-template-hash: 855bc84845
+          role: gc
+      spec:
+        containers:
+        - args:
+          - -gc-interval=1h
+          command:
+          - nfd-gc
+          env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          image: registry.k8s.io/nfd/node-feature-discovery:v0.17.3
+          imagePullPolicy: IfNotPresent
+          name: gc
+          ports:
+          - containerPort: 8081
+            name: metrics
+            protocol: TCP
+          resources:
+            limits:
+              memory: 1Gi
+            requests:
+              cpu: 10m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirstWithHostNet
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: node-feature-discovery
+        serviceAccountName: node-feature-discovery
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-18T08:58:57Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/name: node-feature-discovery
+      pod-template-hash: 5446b94979
+      role: master
+    name: gpu-operator-1755507535-node-feature-discovery-master-5446b94979
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator-1755507535-node-feature-discovery-master
+      uid: 6e00f69f-e436-4af1-b122-0d8ae8525e1c
+    resourceVersion: "28438915"
+    uid: 667475a8-242a-48b3-ba9d-0259ae43bcd9
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app.kubernetes.io/instance: gpu-operator-1755507535
+        app.kubernetes.io/name: node-feature-discovery
+        pod-template-hash: 5446b94979
+        role: master
+    template:
+      metadata:
+        annotations:
+          checksum/config: 0bb73d395f461fa3a7c557f3c2121b6df64881e891f376efa1ffa997c65c4e5f
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/name: node-feature-discovery
+          pod-template-hash: 5446b94979
+          role: master
+      spec:
+        affinity:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/master
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+        containers:
+        - args:
+          - -enable-leader-election
+          - -feature-gates=NodeFeatureGroupAPI=false
+          - -metrics=8081
+          - -grpc-health=8082
+          command:
+          - nfd-master
+          env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          image: registry.k8s.io/nfd/node-feature-discovery:v0.17.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: master
+          ports:
+          - containerPort: 8081
+            name: metrics
+            protocol: TCP
+          - containerPort: 8082
+            name: health
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 10
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 4Gi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          startupProbe:
+            failureThreshold: 30
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/kubernetes/node-feature-discovery
+            name: nfd-master-conf
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: node-feature-discovery
+        serviceAccountName: node-feature-discovery
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Equal
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Equal
+        volumes:
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: nfd-master.conf
+              path: nfd-master.conf
+            name: gpu-operator-1755507535-node-feature-discovery-master-conf
+          name: nfd-master-conf
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-20T08:50:45Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/name: node-feature-discovery
+      pod-template-hash: 657677d689
+      role: master
+    name: gpu-operator-1755507535-node-feature-discovery-master-657677d689
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator-1755507535-node-feature-discovery-master
+      uid: 6e00f69f-e436-4af1-b122-0d8ae8525e1c
+    resourceVersion: "40398992"
+    uid: 0bfb54fb-088b-4de9-973c-6f9ec80a02bb
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app.kubernetes.io/instance: gpu-operator-1755507535
+        app.kubernetes.io/name: node-feature-discovery
+        pod-template-hash: 657677d689
+        role: master
+    template:
+      metadata:
+        annotations:
+          checksum/config: 0bb73d395f461fa3a7c557f3c2121b6df64881e891f376efa1ffa997c65c4e5f
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+        creationTimestamp: null
+        labels:
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/name: node-feature-discovery
+          pod-template-hash: 657677d689
+          role: master
+      spec:
+        affinity:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/master
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+        containers:
+        - args:
+          - -enable-leader-election
+          - -feature-gates=NodeFeatureGroupAPI=false
+          - -metrics=8081
+          - -grpc-health=8082
+          command:
+          - nfd-master
+          env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          image: registry.k8s.io/nfd/node-feature-discovery:v0.17.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: master
+          ports:
+          - containerPort: 8081
+            name: metrics
+            protocol: TCP
+          - containerPort: 8082
+            name: health
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 10
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 4Gi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          startupProbe:
+            failureThreshold: 30
+            grpc:
+              port: 8082
+              service: ""
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/kubernetes/node-feature-discovery
+            name: nfd-master-conf
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: node-feature-discovery
+        serviceAccountName: node-feature-discovery
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Equal
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Equal
+        volumes:
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: nfd-master.conf
+              path: nfd-master.conf
+            name: gpu-operator-1755507535-node-feature-discovery-master-conf
+          name: nfd-master-conf
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "1"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-18T08:58:57Z"
+    generation: 2
+    labels:
+      app: gpu-operator
+      app.kubernetes.io/component: gpu-operator
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: gpu-operator
+      app.kubernetes.io/version: v25.3.2
+      helm.sh/chart: gpu-operator-v25.3.2
+      nvidia.com/gpu-driver-upgrade-drain.skip: "true"
+      pod-template-hash: 799cbdb86c
+    name: gpu-operator-799cbdb86c
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator
+      uid: 13ba28b7-f463-43f1-b7a7-9e1461d37e3c
+    resourceVersion: "28439375"
+    uid: 61bcc482-9dff-4c50-9427-3431aa3e68e7
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        app: gpu-operator
+        app.kubernetes.io/component: gpu-operator
+        pod-template-hash: 799cbdb86c
+    template:
+      metadata:
+        annotations:
+          openshift.io/scc: restricted-readonly
+        creationTimestamp: null
+        labels:
+          app: gpu-operator
+          app.kubernetes.io/component: gpu-operator
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/managed-by: Helm
+          app.kubernetes.io/name: gpu-operator
+          app.kubernetes.io/version: v25.3.2
+          helm.sh/chart: gpu-operator-v25.3.2
+          nvidia.com/gpu-driver-upgrade-drain.skip: "true"
+          pod-template-hash: 799cbdb86c
+      spec:
+        affinity:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/master
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+        containers:
+        - args:
+          - --leader-elect
+          - --zap-time-encoding=epoch
+          - --zap-log-level=info
+          command:
+          - gpu-operator
+          env:
+          - name: WATCH_NAMESPACE
+          - name: OPERATOR_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          - name: DRIVER_MANAGER_IMAGE
+            value: nvcr.io/nvidia/cloud-native/k8s-driver-manager:v0.8.0
+          image: nvcr.io/nvidia/gpu-operator:v25.3.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 8081
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: gpu-operator
+          ports:
+          - containerPort: 8080
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: 8081
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 350Mi
+            requests:
+              cpu: 200m
+              memory: 100Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /host-etc/os-release
+            name: host-os-release
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: gpu-operator
+        serviceAccountName: gpu-operator
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Equal
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Equal
+        volumes:
+        - hostPath:
+            path: /etc/os-release
+            type: ""
+          name: host-os-release
+  status:
+    observedGeneration: 2
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "2"
+      deployment.kubernetes.io/revision: "2"
+      meta.helm.sh/release-name: gpu-operator-1755507535
+      meta.helm.sh/release-namespace: gpu-operator
+    creationTimestamp: "2025-08-20T08:50:45Z"
+    generation: 1
+    labels:
+      app: gpu-operator
+      app.kubernetes.io/component: gpu-operator
+      app.kubernetes.io/instance: gpu-operator-1755507535
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: gpu-operator
+      app.kubernetes.io/version: v25.3.2
+      helm.sh/chart: gpu-operator-v25.3.2
+      nvidia.com/gpu-driver-upgrade-drain.skip: "true"
+      pod-template-hash: 849565fd6f
+    name: gpu-operator-849565fd6f
+    namespace: gpu-operator
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: gpu-operator
+      uid: 13ba28b7-f463-43f1-b7a7-9e1461d37e3c
+    resourceVersion: "41542835"
+    uid: d99f612a-23ef-4df7-adb8-3578686fdebe
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        app: gpu-operator
+        app.kubernetes.io/component: gpu-operator
+        pod-template-hash: 849565fd6f
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2025-08-20T14:20:45+05:30"
+          openshift.io/scc: restricted-readonly
+        creationTimestamp: null
+        labels:
+          app: gpu-operator
+          app.kubernetes.io/component: gpu-operator
+          app.kubernetes.io/instance: gpu-operator-1755507535
+          app.kubernetes.io/managed-by: Helm
+          app.kubernetes.io/name: gpu-operator
+          app.kubernetes.io/version: v25.3.2
+          helm.sh/chart: gpu-operator-v25.3.2
+          nvidia.com/gpu-driver-upgrade-drain.skip: "true"
+          pod-template-hash: 849565fd6f
+      spec:
+        affinity:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/master
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+            - preference:
+                matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: In
+                  values:
+                  - ""
+              weight: 1
+        containers:
+        - args:
+          - --leader-elect
+          - --zap-time-encoding=epoch
+          - --zap-log-level=info
+          command:
+          - gpu-operator
+          env:
+          - name: WATCH_NAMESPACE
+          - name: OPERATOR_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          - name: DRIVER_MANAGER_IMAGE
+            value: nvcr.io/nvidia/cloud-native/k8s-driver-manager:v0.8.0
+          image: nvcr.io/nvidia/gpu-operator:v25.3.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 8081
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: gpu-operator
+          ports:
+          - containerPort: 8080
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: 8081
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 350Mi
+            requests:
+              cpu: 200m
+              memory: 100Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /host-etc/os-release
+            name: host-os-release
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: gpu-operator
+        serviceAccountName: gpu-operator
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Equal
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+          operator: Equal
+        volumes:
+        - hostPath:
+            path: /etc/os-release
+            type: ""
+          name: host-os-release
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+kind: List
+metadata:
+  resourceVersion: ""
